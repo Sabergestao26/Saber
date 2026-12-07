@@ -35,7 +35,7 @@
     --card: #FBF9F4;
     --surface: #FDFCF9;
     --ink: #262C25;
-    --ink-soft: #5A6356;
+    --ink-soft: #4B5647;
     --green: #4A634A;
     --green-deep: #2F3B2F;
     --green-deep-hover: #262F26;
@@ -86,10 +86,11 @@
   body::before{
     content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
     background:
-      radial-gradient(130% 60% at 0% 0%, rgba(183,189,174,.85), transparent 62%),
-      radial-gradient(100% 55% at 100% 100%, rgba(210,154,104,.45), transparent 64%),
-      radial-gradient(70% 40% at 100% 0%, rgba(225,227,216,.9), transparent 70%);
+      radial-gradient(130% 60% at 0% 0%, rgba(130,150,118,.70), transparent 62%),
+      radial-gradient(100% 55% at 100% 100%, rgba(210,154,104,.30), transparent 64%),
+      radial-gradient(70% 40% at 100% 0%, rgba(225,232,214,.85), transparent 70%);
   }
+  html:not([data-theme="dark"]) body{ background-color:#C9D3BC; }
   html[data-theme="dark"] body::before{
     background:
       radial-gradient(130% 60% at 0% 0%, rgba(77,107,79,.55), transparent 62%),
