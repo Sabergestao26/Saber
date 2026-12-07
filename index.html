@@ -82,6 +82,19 @@
     color: var(--ink);
     min-height:100vh;
   }
+  /* fundo com vida: brilhos de sálvia (topo) e caramelo (base), fixos atrás do conteúdo */
+  body::before{
+    content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(130% 60% at 0% 0%, rgba(183,189,174,.85), transparent 62%),
+      radial-gradient(100% 55% at 100% 100%, rgba(210,154,104,.45), transparent 64%),
+      radial-gradient(70% 40% at 100% 0%, rgba(225,227,216,.9), transparent 70%);
+  }
+  html[data-theme="dark"] body::before{
+    background:
+      radial-gradient(130% 60% at 0% 0%, rgba(77,107,79,.55), transparent 62%),
+      radial-gradient(100% 55% at 100% 100%, rgba(210,154,104,.22), transparent 64%);
+  }
 
   /* ---------- Auth screen ---------- */
   #auth-screen{
