@@ -1,10 +1,11 @@
-const CACHE_NAME = 'saber-v3';
+const CACHE_NAME = 'vivetti-v1';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
+  './icon-maskable-512.png',
   './apple-touch-icon.png'
 ];
 
@@ -39,8 +40,8 @@ self.addEventListener('fetch', (event) => {
 
 self.addEventListener('push', (event) => {
   let data = {};
-  try{ data = event.data ? event.data.json() : {}; }catch(e){ data = { title: 'Saber', body: event.data ? event.data.text() : '' }; }
-  const title = data.title || 'Saber';
+  try{ data = event.data ? event.data.json() : {}; }catch(e){ data = { title: 'Vivetti', body: event.data ? event.data.text() : '' }; }
+  const title = data.title || 'Vivetti';
   const options = {
     body: data.body || '',
     icon: './icon-192.png',

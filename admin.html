@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saber — Painel de Gestão</title>
+<title>Vivetti — Painel de Gestão</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper: #E7DFC7; --card: #FFFCF3; --surface: #FFFEFA; --ink: #262B1E; --ink-soft: #6B6A57;
-    --green-deep: #2E4F37; --mustard: #BF8A2E; --plum: #5B3A52; --blue: #46687A; --rust: #A8481F;
-    --border: rgba(38,43,30,0.14); --shadow: 0 3px 10px rgba(38,43,30,0.10); --radius: 10px;
+    --paper: #F3EFE6; --card: #FBF9F4; --surface: #FDFCF9; --ink: #262C25; --ink-soft: #5A6356;
+    --green-deep: #2F3B2F; --mustard: #A86B3C; --plum: #6E5A66; --blue: #5C7080; --rust: #84522C;
+    --border: rgba(38,44,37,0.14); --shadow: 0 3px 10px rgba(38,44,37,0.10); --radius: 10px;
   }
   *{box-sizing:border-box;}
   body{ margin:0; background:var(--paper); color:var(--ink); font-family:'Inter',sans-serif; padding:24px 16px; }
@@ -43,7 +43,7 @@
   .toggle{ position:relative; display:inline-block; width:46px; height:26px; flex-shrink:0; }
   .toggle input{ position:absolute; opacity:0; width:0; height:0; }
   .toggle-track{ position:absolute; inset:0; background:var(--border); border-radius:999px; cursor:pointer; transition:background .15s; }
-  .toggle-thumb{ position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(38,43,30,0.35); transition:transform .15s; }
+  .toggle-thumb{ position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(38,44,37,0.35); transition:transform .15s; }
   .toggle input:checked ~ .toggle-track{ background:var(--green-deep); }
   .toggle input:checked ~ .toggle-track .toggle-thumb{ transform:translateX(20px); }
   .toggle input:disabled ~ .toggle-track{ opacity:0.5; cursor:default; }
@@ -56,7 +56,7 @@
 /* ---------- Ver/ocultar senha ---------- */
 .fr-pw-wrap{position:relative;display:block;}
 .fr-pw-wrap>input{width:100%;padding-right:48px;box-sizing:border-box;}
-.fr-pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:transparent;color:var(--ink,#262B1E);opacity:.65;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:8px;padding:0;}
+.fr-pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:transparent;color:var(--ink,#262C25);opacity:.65;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:8px;padding:0;}
 .fr-pw-toggle:hover,.fr-pw-toggle:focus-visible{opacity:1;outline:2px solid currentColor;}
 .fr-pw-toggle svg{width:20px;height:20px;}
 
@@ -97,7 +97,7 @@ input.fin-sm,select.fin-sm{width:auto;margin-bottom:0;}
 .ct-item:first-child{border-top:0;}
 .ct-item .l{min-width:0;} .ct-item .t{font-weight:600;overflow-wrap:anywhere;}
 .ct-item .r button{width:auto;padding:6px 12px;font-size:12.5px;}
-.ct-overlay{position:fixed;inset:0;background:rgba(38,43,30,.55);z-index:1000;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 12px;}
+.ct-overlay{position:fixed;inset:0;background:rgba(38,44,37,.55);z-index:1000;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 12px;}
 .ct-modal{position:relative;background:var(--paper,#fffdf7);border-radius:14px;width:100%;max-width:560px;padding:22px 20px;margin:auto 0;}
 .ct-x{position:absolute;top:8px;right:10px;width:34px;height:34px;padding:0;background:none;color:var(--ink);font-size:24px;line-height:1;}
 .ct-l{display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin:12px 0 4px;}
@@ -126,7 +126,7 @@ input.fin-sm,select.fin-sm{width:auto;margin-bottom:0;}
 .us-t-ok{color:var(--green-deep);} .us-t-proximo{color:#9a6b00;} .us-t-critico,.us-t-excedido{color:var(--rust);}
 .us-bar{height:8px;background:var(--border);border-radius:999px;overflow:hidden;margin:8px 0 6px;}
 .us-fill{height:100%;border-radius:999px;}
-.us-f-ok{background:var(--green-deep);} .us-f-proximo{background:#BF8A2E;} .us-f-critico,.us-f-excedido{background:var(--rust);}
+.us-f-ok{background:var(--green-deep);} .us-f-proximo{background:#A86B3C;} .us-f-critico,.us-f-excedido{background:var(--rust);}
 .us-lim-f{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px;}
 button.us-sm{width:auto;padding:5px 10px;font-size:12px;}
 .us-planrow,.us-filter{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;}
@@ -143,17 +143,17 @@ table.us-t{width:100%;border-collapse:collapse;font-size:13px;}
 <body>
 
 <div id="login-screen" class="card">
-  <span class="fr-eyebrow">Saber</span>
+  <span class="fr-eyebrow">Vivetti</span>
   <h1 style="margin-bottom:16px;">Painel de gestão</h1>
   <input type="email" id="login-email" placeholder="E-mail">
   <input type="password" id="login-pass" placeholder="Senha">
   <button id="login-btn">Entrar</button>
-  <p class="hint" style="margin-top:10px;">Acesso restrito à equipe administrativa do Saber.</p>
+  <p class="hint" style="margin-top:10px;">Acesso restrito à equipe administrativa do Vivetti.</p>
   <div id="login-err" class="err"></div>
 </div>
 
 <div id="dashboard" class="wrap" style="display:none;">
-  <span class="fr-eyebrow">Saber · Uso interno</span>
+  <span class="fr-eyebrow">Vivetti · Uso interno</span>
   <h1>Painel de gestão</h1>
   <p class="hint" style="margin-bottom:20px;">Visão geral de uso, cadastros e conteúdo — separado do app que as pessoas usam.</p>
 
@@ -1333,7 +1333,7 @@ table.us-t{width:100%;border-collapse:collapse;font-size:13px;}
     const pct = parseInt(document.getElementById('pc-pct').value, 10);
     if(benefit === 'discount' && !(pct >= 1 && pct <= 100)){ err.textContent = 'Digite uma porcentagem entre 1 e 100.'; return; }
     let code = document.getElementById('pc-code').value.trim().toUpperCase().replace(/\s+/g, '');
-    if(!code) code = (benefit === 'discount' ? 'DESC' + pct + '-' : 'SABER-') + Math.random().toString(36).slice(2, 8).toUpperCase();
+    if(!code) code = (benefit === 'discount' ? 'DESC' + pct + '-' : 'VIVETTI-') + Math.random().toString(36).slice(2, 8).toUpperCase();
     const email = document.getElementById('pc-email').value.trim();
     const days = parseInt(document.getElementById('pc-days').value, 10);
     const row = { code, benefit, intended_email: email || null, created_by: currentUser.id };
@@ -1356,7 +1356,7 @@ table.us-t{width:100%;border-collapse:collapse;font-size:13px;}
       currentUser = session.user;
       const { data: me } = await sb.from('profiles').select('is_admin').eq('id', currentUser.id).maybeSingle();
       if(!me || !me.is_admin){
-        document.getElementById('login-screen').innerHTML = '<h2>Acesso restrito</h2><p style="margin:10px 0 16px;color:#555;">Esta área é só para administradores do Saber. Sua conta não tem essa permissão.</p><button id="denied-logout">Sair</button>';
+        document.getElementById('login-screen').innerHTML = '<h2>Acesso restrito</h2><p style="margin:10px 0 16px;color:#555;">Esta área é só para administradores do Vivetti. Sua conta não tem essa permissão.</p><button id="denied-logout">Sair</button>';
         document.getElementById('login-screen').style.display = '';
         document.getElementById('dashboard').style.display = 'none';
         document.getElementById('denied-logout').addEventListener('click', async ()=>{ await sb.auth.signOut(); location.reload(); });
@@ -1857,7 +1857,7 @@ table.us-t{width:100%;border-collapse:collapse;font-size:13px;}
         <div class="grid">${groupHtml}</div>
         <p style="margin-top:12px;font-size:14px;line-height:1.5;">${esc(breakeven)}</p>
         ${pag.length ? `<p class="hint" style="margin-top:6px;">Cada pagante deixa em média ${esc(usBRL(marginPag))} por mês depois do próprio custo${costFree > 0 && marginPag > 0 ? `; isso paga o custo de cerca de ${usFmtInt(marginPag / costFree)} gratuitos` : ''}.</p>` : ''}
-        <p class="hint" style="margin-top:10px;">Hoje o Saber está no plano ${esc(usPlanLabel())}${usPlan() === 'free' ? ', então você não paga nada em dinheiro pelo uso. Os valores em reais mostram o custo equivalente, se cada recurso fosse cobrado pelo preço do plano Pro. Servem para comparar pessoas e decidir se compensa.' : '.'} A receita é o valor mensal líquido (já sem a taxa do Mercado Pago).</p>
+        <p class="hint" style="margin-top:10px;">Hoje o Vivetti está no plano ${esc(usPlanLabel())}${usPlan() === 'free' ? ', então você não paga nada em dinheiro pelo uso. Os valores em reais mostram o custo equivalente, se cada recurso fosse cobrado pelo preço do plano Pro. Servem para comparar pessoas e decidir se compensa.' : '.'} A receita é o valor mensal líquido (já sem a taxa do Mercado Pago).</p>
       </div>
 
       <div class="card">
