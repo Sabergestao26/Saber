@@ -30,26 +30,26 @@
 
 <style>
   :root{
-    --paper: #F3EFE6;
+    --paper: #F5F0E4;
     --paper-deep: #E1E3D8;
-    --card: #FBF9F4;
+    --card: #FDFBF6;
     --surface: #FDFCF9;
-    --ink: #262C25;
-    --ink-soft: #5A6356;
-    --green: #4A634A;
-    --green-deep: #2F3B2F;
-    --green-deep-hover: #262F26;
-    --mustard: #A86B3C;
-    --plum: #6E5A66;
-    --blue: #5C7080;
-    --cardio: #4F7A78;
-    --rust: #84522C;
+    --ink: #232B24;
+    --ink-soft: #505B4C;
+    --green: #437049;
+    --green-deep: #2D4B37;
+    --green-deep-hover: #243D2D;
+    --mustard: #BC7733;
+    --plum: #7C5F72;
+    --blue: #4D7892;
+    --cardio: #378385;
+    --rust: #935625;
     --border: rgba(38,44,37,0.14);
     --shadow: 0 3px 10px rgba(38,44,37,0.10);
     --radius: 10px;
-    --err-bg: #F4E3DE;
-    --ok-bg: #E3E8DA;
-    --note-bg: #EFE0D2;
+    --err-bg: #F6E0D7;
+    --ok-bg: #E0EAD6;
+    --note-bg: #F4E3CD;
   }
   html[data-theme="dark"]{
     --paper: #161A16;
@@ -58,19 +58,19 @@
     --surface: #232923;
     --ink: #F1EDE3;
     --ink-soft: #A9AE9F;
-    --green: #B3C3A6;
-    --green-deep: #4D6B4F;
-    --green-deep-hover: #5E7F60;
-    --mustard: #D29A68;
-    --plum: #B8A0AE;
-    --blue: #9DB3C2;
-    --cardio: #7FB5B2;
-    --rust: #DDAA7C;
+    --green: #A6CCA7;
+    --green-deep: #457B54;
+    --green-deep-hover: #558F64;
+    --mustard: #DB9E5F;
+    --plum: #C0A0B5;
+    --blue: #94B7CE;
+    --cardio: #77C2BD;
+    --rust: #E5B07A;
     --border: rgba(241,237,227,0.16);
     --shadow: 0 3px 12px rgba(0,0,0,0.4);
     --err-bg: #3A2320;
-    --ok-bg: #243326;
-    --note-bg: #3A2C22;
+    --ok-bg: #213627;
+    --note-bg: #3C2D1E;
   }
   *{box-sizing:border-box;}
   html,body{ margin:0; padding:0; }
@@ -86,14 +86,14 @@
   body::before{
     content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
     background:
-      radial-gradient(130% 60% at 0% 0%, rgba(183,189,174,.55), transparent 62%),
-      radial-gradient(100% 55% at 100% 100%, rgba(210,154,104,.28), transparent 62%);
+      radial-gradient(130% 60% at 0% 0%, rgba(150,180,135,.50), transparent 62%),
+      radial-gradient(100% 55% at 100% 100%, rgba(221,152,75,.33), transparent 62%);
   }
-  html:not([data-theme="dark"]) body{ background-color:#F3EFE6; }
+  html:not([data-theme="dark"]) body{ background-color:#F5F0E4; }
   html[data-theme="dark"] body::before{
     background:
-      radial-gradient(130% 60% at 0% 0%, rgba(77,107,79,.55), transparent 62%),
-      radial-gradient(100% 55% at 100% 100%, rgba(210,154,104,.22), transparent 64%);
+      radial-gradient(130% 60% at 0% 0%, rgba(61,138,89,.42), transparent 62%),
+      radial-gradient(100% 55% at 100% 100%, rgba(219,158,95,.22), transparent 64%);
   }
 
   /* ---------- Auth screen ---------- */
@@ -901,6 +901,24 @@
   .fr-overlay-page input, .fr-overlay-page select, .fr-overlay-page textarea, .fr-overlay-page button{ max-width:100%; }
   .fr-load-box{ max-width:100%; box-sizing:border-box; overflow:hidden; }
 
+
+  /* ---------- Mais vida: cor em botões, abas, barras e linhas ---------- */
+  :root{ --border: rgba(67,112,73,0.28); --track:#D3DFC8; --tab-bg:#E3EBD8; --tab-ink:#2D4B37; --water-bg:#DCE9EF; --water-ink:#2F5E78; --soft-btn:#E8DCC6; }
+  html[data-theme="dark"]{ --border: rgba(166,204,167,0.24); --track:#2F3F31; --tab-bg:#26352A; --tab-ink:#BFDDBE; --water-bg:#233640; --water-ink:#A9CBE0; --soft-btn:#3B3224; }
+  .fr-tab{ background:var(--tab-bg); color:var(--tab-ink); border-color:rgba(67,112,73,.35); }
+  .fr-tab:hover{ background:var(--green); color:#fff; border-color:var(--green); }
+  html[data-theme="dark"] .fr-tab:hover{ color:#161A16; }
+  .fr-tab.active{ background:var(--green-deep); color:#fff; border-color:var(--green-deep); box-shadow:0 2px 0 var(--mustard); }
+  html[data-theme="dark"] .fr-tab.active{ color:#F1EDE3; }
+  .fr-add-btn, .fr-btn-primary, .fr-no-targets button{ background:var(--green-deep); box-shadow:0 2px 0 var(--mustard); }
+  .fr-bar-track{ background:var(--track); height:9px; }
+  .fr-water-btn{ background:var(--water-bg); color:var(--water-ink); border-color:rgba(77,120,146,.4); }
+  .fr-water-btn:hover{ background:var(--blue); color:#fff; }
+  .fr-cal-burn-row button, .fr-cal-burn-row .fr-btn-ghost{ background:var(--soft-btn); color:var(--rust); border:1px solid rgba(147,86,37,.4); }
+  .fr-date-today-btn, .fr-targets-btn{ color:var(--green-deep); border-color:var(--green); background:var(--tab-bg); }
+  .fr-summary, .fr-card{ border-top:3px solid var(--green); }
+  .fr-summary-kcal .val{ color:var(--green); }
+  .fr-water-section{ border-top-color:rgba(67,112,73,.3); }
 </style>
 </head>
 <body>
