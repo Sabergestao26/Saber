@@ -10,39 +10,38 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{ --paper:#F5F0E4; --card:#FDFBF6; --ink:#232B24; --ink-soft:#505B4C; --green:#437049; --green-deep:#2D4B37; --mustard:#BC7733; --rust:#935625; --border:rgba(67,112,73,.28); --err:#9B2C24; --ok-bg:#E0EAD6; }
+  :root{ --paper:#F3EFE6; --card:#FBF9F4; --ink:#262C25; --ink-soft:#5A6356; --green:#2F3B2F; --green-deep:#2F3B2F; --mustard:#A86B3C; --rust:#84522C; --border:#E1DCCF; --err:#9B2C24; --ok-bg:#E0EAD6; }
   *{ box-sizing:border-box; }
   html,body{ margin:0; }
-  body{ font-family:'Inter',system-ui,sans-serif; color:var(--ink); background:#F5F0E4; min-height:100vh; line-height:1.5; }
-  body::before{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
-    background: radial-gradient(130% 60% at 0% 0%, rgba(150,180,135,.50), transparent 62%), radial-gradient(100% 55% at 100% 100%, rgba(221,152,75,.33), transparent 62%); }
+  body{ font-family:'Inter',system-ui,sans-serif; color:var(--ink); background:#F3EFE6; min-height:100vh; line-height:1.5; }
   .wrap{ max-width:520px; margin:0 auto; padding:36px 20px 48px; }
-  .eyebrow{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); }
+  .tagline{ font-family:'Fraunces',serif; font-style:italic; font-weight:500; font-size:17px; color:var(--ink-soft); margin:2px 0 0; }
   .brand{ font-family:'Fraunces',serif; font-weight:700; font-size:40px; margin:2px 0 0; }
   .brand span{ color:var(--mustard); }
   h1{ font-family:'Fraunces',serif; font-weight:600; font-size:30px; line-height:1.2; margin:28px 0 10px; color:var(--green-deep); }
+  h1 span{ color:var(--mustard); }
   .lead{ color:var(--ink-soft); font-size:16px; margin:0 0 20px; }
   .perks{ list-style:none; padding:0; margin:0 0 22px; display:grid; gap:10px; }
   .perks li{ display:flex; gap:10px; align-items:flex-start; font-size:15px; }
-  .perks b{ flex:none; width:22px; height:22px; border-radius:50%; background:var(--green); color:#fff; font-size:13px; display:grid; place-items:center; margin-top:1px; }
-  .card{ background:var(--card); border:1px solid var(--border); border-top:3px solid var(--green); border-radius:12px; padding:22px 20px; box-shadow:0 3px 10px rgba(38,44,37,.10); }
-  .badge{ display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; background:#F4E3CD; color:var(--rust); border-radius:999px; padding:5px 11px; margin-bottom:14px; font-weight:600; }
+  .perks svg{ flex:none; width:20px; height:20px; margin-top:2px; stroke:var(--green); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .card{ background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px 20px; }
+  .badge{ display:inline-block; font-family:'Inter',sans-serif; font-size:12.5px; background:#EFE0D2; color:var(--rust); border-radius:999px; padding:5px 12px; margin-bottom:14px; font-weight:700; }
   label{ display:block; font-weight:600; font-size:13.5px; margin:14px 0 5px; }
   input[type=text],input[type=email],input[type=tel]{ width:100%; font:inherit; font-size:16px; padding:12px 13px; border:1px solid var(--border); border-radius:8px; background:#fff; color:var(--ink); }
   input:focus-visible{ outline:2px solid var(--green); outline-offset:1px; }
   .consent{ display:flex; gap:10px; align-items:flex-start; font-weight:400; font-size:13px; color:var(--ink-soft); margin-top:16px; }
   .consent input{ margin-top:3px; accent-color:var(--green-deep); }
   .consent a{ color:var(--green-deep); }
-  button{ width:100%; margin-top:18px; font:inherit; font-weight:600; font-size:16px; padding:13px 18px; border:none; border-radius:8px; background:var(--green-deep); color:#F3EFE6; cursor:pointer; box-shadow:0 2px 0 var(--mustard); }
-  button:hover{ background:#243D2D; }
+  button{ width:100%; margin-top:18px; font:inherit; font-weight:600; font-size:16px; padding:13px 18px; border:none; border-radius:8px; background:var(--green-deep); color:#F3EFE6; cursor:pointer; }
+  button:hover{ background:#232D23; }
   button:disabled{ opacity:.65; cursor:default; }
   .hp{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
   .msg{ margin-top:14px; font-size:14px; border-radius:8px; padding:11px 13px; display:none; }
-  .msg.err{ display:block; background:#F6E0D7; color:var(--err); }
+  .msg.err{ display:block; background:#F3E0DC; color:var(--err); }
   .done{ display:none; text-align:center; padding:10px 0; }
-  .done .check{ width:54px; height:54px; border-radius:50%; background:var(--green); color:#fff; font-size:28px; display:grid; place-items:center; margin:0 auto 14px; }
+  .done .check{ width:48px; height:48px; margin:0 auto 12px; stroke:var(--green); fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
   .done h2{ font-family:'Fraunces',serif; font-size:24px; margin:0 0 8px; color:var(--green-deep); }
   .done p{ color:var(--ink-soft); margin:0 0 6px; }
   .foot{ margin-top:22px; font-size:12px; color:var(--ink-soft); text-align:center; }
@@ -51,16 +50,16 @@
 </head>
 <body>
 <main class="wrap">
-  <div class="eyebrow">Bons hábitos, num lugar só</div>
   <div class="brand">Vivetti<span>.</span></div>
+  <p class="tagline">bons hábitos, num lugar só</p>
 
-  <h1>Seja uma das primeiras pessoas a usar o Vivetti</h1>
+  <h1>Seja uma das primeiras pessoas a usar o Vivetti<span>.</span></h1>
   <p class="lead">Receitas, treinos, contagem de calorias, diário alimentar e dicas — tudo no mesmo app. Entre na lista de espera e receba o acesso antes de todo mundo.</p>
 
   <ul class="perks">
-    <li><b>✓</b><span><strong>Acesso em primeira mão</strong> assim que o app for liberado.</span></li>
-    <li><b>✓</b><span><strong>Condição especial de lançamento</strong>, exclusiva de quem se cadastrar agora.</span></li>
-    <li><b>✓</b><span>Aviso direto por e-mail ou WhatsApp, sem spam.</span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Acesso em primeira mão</strong> assim que o app for liberado.</span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Condição especial de lançamento</strong>, exclusiva de quem se cadastrar agora.</span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Aviso direto por e-mail ou WhatsApp, sem spam.</span></li>
   </ul>
 
   <section class="card" aria-live="polite">
@@ -78,7 +77,7 @@
       <div class="msg" id="msg" role="alert"></div>
     </form>
     <div class="done" id="done">
-      <div class="check">✓</div>
+      <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
       <h2>Você está na lista!</h2>
       <p>Obrigada por se cadastrar. Assim que o Vivetti for liberado, você será avisada em primeira mão, com a sua condição especial.</p>
     </div>
