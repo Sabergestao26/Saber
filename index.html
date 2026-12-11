@@ -882,7 +882,7 @@
 .fr-pw-toggle svg{width:20px;height:20px;}
   /* Página de treino fixa: sem rolagem lateral e sem aumento automático de texto no iPhone */
   html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
-  html, body{ max-width:100%; overflow-x:hidden; }
+  html, body{ max-width:100%; overflow-x:hidden; overflow-x:clip; }
   .fr-overlay-page input, .fr-overlay-page select, .fr-overlay-page textarea, .fr-overlay-page button{ max-width:100%; }
   .fr-load-box{ max-width:100%; box-sizing:border-box; overflow:hidden; }
 
@@ -932,6 +932,8 @@
   .fr-card-tab{ font-weight:600; }
   .fr-weight-val{ font-family:'IBM Plex Mono',monospace; font-weight:500; }
   .fr-read-spine span{ font-weight:600; }
+  .fr-shop-sticky{ position:sticky; bottom:0; z-index:20; margin:16px -2px 0; padding:14px 2px calc(14px + env(safe-area-inset-bottom)); background:linear-gradient(to bottom, rgba(243,239,230,0), var(--paper) 40%); }
+  html[data-theme="dark"] .fr-shop-sticky{ background:linear-gradient(to bottom, rgba(22,26,22,0), var(--paper) 40%); }
 </style>
 </head>
 <body>
@@ -3686,7 +3688,7 @@
       </div>
       <div class="fr-hint" style="margin-bottom:12px;">Informe quantas marmitas/porções você quer fazer de cada receita.</div>
       <div id="fr-shop-recipe-list"></div>
-      <button class="fr-btn-primary" id="fr-shop-generate" style="width:100%;margin-top:16px;">Gerar lista de compras</button>
+      <div class="fr-shop-sticky"><button class="fr-btn-primary" id="fr-shop-generate" style="width:100%;">Gerar lista de compras</button></div>
       <div id="fr-shop-result" style="margin-top:20px;"></div>
     `;
     function renderRows(){
