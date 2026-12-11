@@ -30,7 +30,7 @@
 
 <style>
   :root{
-    --paper: #F5F0E4;
+    --paper: #F3EFE6;
     --paper-deep: #E1E3D8;
     --card: #FDFBF6;
     --surface: #FDFCF9;
@@ -77,23 +77,8 @@
   body{
     font-family:'Inter',sans-serif;
     background: var(--paper);
-    background-image: radial-gradient(rgba(38,44,37,0.035) 1px, transparent 1px);
-    background-size: 14px 14px;
     color: var(--ink);
     min-height:100vh;
-  }
-  /* fundo com vida: brilhos de sálvia (topo) e caramelo (base), fixos atrás do conteúdo */
-  body::before{
-    content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
-    background:
-      radial-gradient(130% 60% at 0% 0%, rgba(150,180,135,.50), transparent 62%),
-      radial-gradient(100% 55% at 100% 100%, rgba(221,152,75,.33), transparent 62%);
-  }
-  html:not([data-theme="dark"]) body{ background-color:#F5F0E4; }
-  html[data-theme="dark"] body::before{
-    background:
-      radial-gradient(130% 60% at 0% 0%, rgba(61,138,89,.42), transparent 62%),
-      radial-gradient(100% 55% at 100% 100%, rgba(219,158,95,.22), transparent 64%);
   }
 
   /* ---------- Auth screen ---------- */
@@ -908,17 +893,29 @@
   .fr-tab{ background:var(--tab-bg); color:var(--tab-ink); border-color:rgba(67,112,73,.35); }
   .fr-tab:hover{ background:var(--green); color:#fff; border-color:var(--green); }
   html[data-theme="dark"] .fr-tab:hover{ color:#161A16; }
-  .fr-tab.active{ background:var(--green-deep); color:#fff; border-color:var(--green-deep); box-shadow:0 2px 0 var(--mustard); }
+  .fr-tab.active{ background:var(--green-deep); color:#fff; border-color:var(--green-deep); }
   html[data-theme="dark"] .fr-tab.active{ color:#F1EDE3; }
-  .fr-add-btn, .fr-btn-primary, .fr-no-targets button{ background:var(--green-deep); box-shadow:0 2px 0 var(--mustard); }
+  .fr-add-btn, .fr-btn-primary, .fr-no-targets button{ background:var(--green-deep); box-shadow:none; border-radius:12px; }
   .fr-bar-track{ background:var(--track); height:9px; }
   .fr-water-btn{ background:var(--water-bg); color:var(--water-ink); border-color:rgba(77,120,146,.4); }
   .fr-water-btn:hover{ background:var(--blue); color:#fff; }
   .fr-cal-burn-row button, .fr-cal-burn-row .fr-btn-ghost{ background:var(--soft-btn); color:var(--rust); border:1px solid rgba(147,86,37,.4); }
   .fr-date-today-btn, .fr-targets-btn{ color:var(--green-deep); border-color:var(--green); background:var(--tab-bg); }
-  .fr-summary, .fr-card{ border-top:3px solid var(--green); }
   .fr-summary-kcal .val{ color:var(--green); }
   .fr-water-section{ border-top-color:rgba(67,112,73,.3); }
+
+  /* ---------- Ajustes do manual: fundo liso, fontes, abas, botões ---------- */
+  .fr-title span.fr-eyebrow, .auth-tagline{ font-family:'Fraunces',serif; font-style:italic; font-weight:500; font-size:16px; letter-spacing:0; text-transform:none; color:var(--ink-soft); }
+  .fr-title span.fr-eyebrow{ margin-bottom:2px; }
+  .fr-user-bar{ font-family:'Inter',sans-serif; font-size:12px; font-weight:400; color:var(--ink-soft); }
+  .fr-settings-section h4, .fr-section-label{ font-family:'Inter',sans-serif; font-weight:700; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--rust); }
+  .fr-view-tabs{ gap:4px; }
+  .fr-view-tab{ background:transparent; border:1px solid transparent; color:var(--ink-soft); font-weight:600; }
+  .fr-view-tab:hover{ color:var(--ink); background:transparent; }
+  .fr-view-tab.active{ background:var(--green-deep); color:#F3EFE6; border-color:var(--green-deep); }
+  html[data-theme="dark"] .fr-view-tab.active{ color:#161A16; }
+  #fr-withings-connect{ width:100%; }
+  @media (min-width:700px){ #fr-withings-connect{ width:auto; } }
 </style>
 </head>
 <body>
@@ -926,7 +923,7 @@
 <div id="auth-screen">
   <div class="auth-card">
     <h1 class="auth-title">Vivetti<span style="color:var(--mustard)">.</span></h1>
-    <p class="auth-sub">Receitas &amp; diário alimentar</p>
+    <p class="auth-sub auth-tagline">bons hábitos, num lugar só</p>
     <div class="fr-log-subtabs">
       <button type="button" class="fr-log-subtab active" id="auth-tab-login">Entrar</button>
       <button type="button" class="fr-log-subtab" id="auth-tab-signup">Criar conta</button>
@@ -970,7 +967,7 @@
   </div>
 
   <div class="fr-header">
-    <h1 class="fr-title"><span class="fr-eyebrow">Receitas &amp; diário alimentar</span>Vivetti<span style="color:var(--mustard)">.</span></h1>
+    <h1 class="fr-title"><span class="fr-eyebrow">bons hábitos, num lugar só</span>Vivetti<span style="color:var(--mustard)">.</span></h1>
     <button class="fr-add-btn" id="fr-primary-action"></button>
   </div>
 
@@ -1072,7 +1069,7 @@
       { q: 'Como excluo minha conta e meus dados?', a: 'Vá em Configurações > Dados da conta > Excluir conta. Você precisa digitar "EXCLUIR" pra confirmar — depois disso, a conta e todos os dados ligados a ela (diário, metas, treinos, avaliações, medições) são apagados de forma permanente e imediata. Não temos como recuperar depois de confirmado.' },
     ]},
     { title: 'Diário e metas', items: [
-      { q: 'Como defino minhas metas de calorias e água?', a: 'Vá em Diário do Dia > "Metas diárias" (aparece quando ainda não tiver meta definida), ou use a calculadora automática baseada em peso, altura, idade e objetivo.' },
+      { q: 'Como defino minhas metas de calorias e água?', a: 'Vá em Diário do dia > "Metas diárias" (aparece quando ainda não tiver meta definida), ou use a calculadora automática baseada em peso, altura, idade e objetivo.' },
       { q: 'A meta de água/proteína não aparece no calendário. Por quê?', a: 'Só aparece se você tiver definido essa meta específica em "Metas diárias". Sem meta cadastrada, não tem o que comparar.' },
       { q: 'Como funciona o cálculo da lista de compras?', a: 'Somamos os ingredientes das receitas escolhidas, ajustando pela quantidade de porções. Quando um ingrediente aparece "já cozido" na receita, convertemos pra uma estimativa de quanto comprar cru (arroz e feijão precisam de menos cru do que o peso cozido; carne e frango precisam de mais).' },
     ]},
@@ -1801,7 +1798,7 @@
       body = `
         <div class="fr-settings-section">
           <h4>Aparência</h4>
-          <p class="fr-hint" style="margin-bottom:8px;">Como você quer que o Vivetti apareça nesse aparelho?</p>
+          <p class="fr-hint" style="margin-bottom:8px;">Como você quer que o Vivetti apareça neste aparelho?</p>
           <select id="fr-theme-pref">
             <option value="light" ${themePref==='light'?'selected':''}>Modo claro</option>
             <option value="dark" ${themePref==='dark'?'selected':''}>Modo escuro</option>
@@ -1814,7 +1811,7 @@
         </div>
         <div class="fr-settings-section">
           <h4>Importar medições de outra balança</h4>
-          <p class="fr-hint" style="margin-bottom:10px;">Sua balança não conecta direto com o Vivetti? Exporte o arquivo que ela gera (PDF, Excel ou CSV) e importe aqui — peso, IMC, % de gordura, massa muscular, massa óssea e água corporal, do mesmo jeito que funciona a importação de treino.</p>
+          <p class="fr-hint" style="margin-bottom:10px;">Sua balança não conecta direto? Exporte o arquivo dela (PDF, Excel ou CSV) e importe aqui.</p>
           <button class="fr-btn-ghost" id="fr-import-measurements-btn" style="width:100%;">Importar arquivo da balança</button>
         </div>
         ${isPro ? `
@@ -2366,7 +2363,7 @@
     if(!conn){
       el.innerHTML = `
         <p class="fr-hint" style="margin-bottom:10px;">Nenhuma balança conectada ainda.</p>
-        <button class="fr-btn-primary" id="fr-withings-connect" style="width:100%;">Conectar balança Withings</button>
+        <button class="fr-btn-primary" id="fr-withings-connect">Conectar balança Withings</button>
       `;
       el.querySelector('#fr-withings-connect').addEventListener('click', async ()=>{
         // O "state" não é mais o id da pessoa em texto puro (qualquer um
@@ -2999,7 +2996,7 @@
 
   /* ---------- View switching ---------- */
   function renderViewTabs(){
-    const tabs = [['diary','Diário do Dia'], ['recipes','Receitas'], ['shopping','Lista de Compras'], ['workouts','Treinos'], ['articles','Artigos'], ['leitura','Leitura'], ['ia','Dúvidas rápidas']].concat(isAdmin ? [['estudos','Estudos']] : [], [['settings','Configurações']]);
+    const tabs = [['diary','Diário do dia'], ['recipes','Receitas'], ['shopping','Lista de compras'], ['workouts','Treinos'], ['articles','Artigos'], ['leitura','Leitura'], ['ia','Dúvidas rápidas']].concat(isAdmin ? [['estudos','Estudos']] : [], [['settings','Configurações']]);
     document.getElementById('fr-view-tabs').innerHTML = tabs.map(t=>
       `<button class="fr-view-tab ${currentView===t[0]?'active':''}" data-view="${t[0]}">${t[1]}</button>`
     ).join('');
@@ -3640,7 +3637,7 @@
     if(reset) reset.addEventListener('click', ()=>{ qaThread = []; renderIAView(); });
   }
 
-  /* ---------- Lista de Compras ---------- */
+  /* ---------- Lista de compras ---------- */
   let shoppingSearchTerm = '';
   let shoppingQuantities = {};
 
