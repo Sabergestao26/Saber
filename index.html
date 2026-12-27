@@ -996,101 +996,26 @@
   .vv-anel-lado span{ display:block; font-size:13.5px; color:var(--ink-soft); margin-top:4px; }
   .fr-bar-fill{ transition:width .9s cubic-bezier(.2,.7,.2,1); }
 
-  /* ---------- Página de entrada ---------- */
-  #auth-screen{ display:block; padding:0; min-height:0; }
-  .lp-topo{ position:absolute; z-index:2; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; padding:calc(18px + env(safe-area-inset-top)) 22px 0; color:#F7F3EA; }
-  .lp-marca{ font-family:'Fraunces',serif; font-weight:600; font-size:27px; }
-  .lp-marca i{ color:#D29A68; font-style:normal; }
-  .lp-btn{ font:600 15px/1 'Inter',sans-serif; min-height:46px; padding:0 22px; border-radius:999px; border:1px solid transparent; cursor:pointer; background:#F3EFE6; color:#2F3B2F; }
-  .lp-btn:hover{ background:#fff; }
-  .lp-btn.claro{ background:rgba(24,32,25,.28); color:#F7F3EA; border-color:rgba(247,243,234,.55); }
-  .lp-btn.claro:hover{ background:rgba(24,32,25,.55); }
-  .lp-btn:focus-visible{ outline:2px solid #D29A68; outline-offset:3px; }
-  .lp-abre{ position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden; background:#2F3B2F; }
-  .lp-abre > img, .lp-cheia > img{ position:absolute; left:0; top:-8%; width:100%; height:116%; object-fit:cover; }
-  .lp-abre > img{ animation:lp-zoom 9s ease-out both; }
-  @keyframes lp-zoom{ from{ scale:1.12; } to{ scale:1; } }
-  .lp-abre::after, .lp-cheia::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(20,27,21,.92), rgba(20,27,21,.5) 45%, rgba(20,27,21,.28)); }
-  .lp-abre-txt{ position:absolute; z-index:1; left:22px; right:22px; bottom:calc(74px + env(safe-area-inset-bottom)); color:#F7F3EA; max-width:1080px; margin:0 auto; }
-  .lp-abre-txt h1{ font-family:'Fraunces',serif; font-weight:600; font-size:clamp(44px,12.5vw,84px); line-height:1.02; letter-spacing:-.02em; margin:0 0 14px; }
-  .lp-abre-txt h1 span{ display:block; overflow:hidden; padding-bottom:.12em; margin-bottom:-.12em; }
-  .lp-abre-txt h1 span i{ display:block; font-style:normal; animation:lp-sobe .9s cubic-bezier(.2,.7,.2,1) both; }
-  .lp-abre-txt h1 span + span i{ animation-delay:.14s; }
-  @keyframes lp-sobe{ from{ transform:translateY(105%); } to{ transform:none; } }
-  .lp-abre-txt p{ font-size:17px; line-height:1.5; margin:0 0 22px; max-width:42ch; color:#E9E4D6; }
-  .lp-abre-btns{ display:flex; gap:10px; flex-wrap:wrap; }
-  .lp-desce{ position:absolute; z-index:1; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); width:44px; height:44px; margin-left:-22px; background:none; border:none; color:#F7F3EA; cursor:pointer; animation:lp-desce 2s ease-in-out infinite; }
-  .lp-desce svg{ width:24px; height:24px; }
-  @keyframes lp-desce{ 50%{ transform:translateY(7px); } }
-  .lp-faixa{ max-width:1080px; margin:0 auto; padding:84px 22px; }
-  .lp-frase{ font-family:'Fraunces',serif; font-weight:500; font-size:clamp(28px,7.4vw,50px); line-height:1.2; letter-spacing:-.01em; color:var(--ink); margin:0; max-width:19em; }
-  .lp-frase span{ opacity:.18; transition:opacity .35s linear; }
-  .lp-frase span.on{ opacity:1; }
-  .lp-faixa h2, .lp-cheia h2, .lp-acesso h2{ font-family:'Fraunces',serif; font-weight:600; font-size:clamp(32px,8.4vw,52px); line-height:1.08; letter-spacing:-.015em; margin:0 0 12px; }
-  .lp-faixa h2{ color:var(--green-deep); }
-  html[data-theme="dark"] .lp-faixa h2{ color:var(--green); }
-  .lp-faixa p.lp-txt{ font-size:17px; line-height:1.55; color:var(--ink-soft); margin:0; max-width:46ch; }
-  .lp-pratos{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:30px; }
-  .lp-prato{ border-radius:14px; aspect-ratio:4/5; }
-  .lp-prato:nth-child(even){ margin-top:34px; margin-bottom:-34px; }
-  .lp-prato::after{ content:""; position:absolute; inset:50% 0 0; background:linear-gradient(to top, rgba(20,27,21,.8), transparent); }
-  .lp-prato b{ position:absolute; z-index:1; left:14px; right:10px; bottom:13px; color:#F7F3EA; font-family:'Fraunces',serif; font-weight:600; font-size:18px; line-height:1.2; }
-  .lp-dupla{ display:grid; gap:30px; align-items:center; }
-  .lp-quadro{ border-radius:16px; aspect-ratio:5/4; }
-  .lp-lista{ list-style:none; margin:-64px 14px 0; padding:8px 18px; position:relative; background:var(--card); border-radius:14px; box-shadow:0 14px 34px rgba(38,44,37,.18); }
-  .lp-lista li{ display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--border); font-size:15.5px; }
-  .lp-lista li:last-child{ border-bottom:none; }
-  .lp-lista li em{ margin-left:auto; font:500 13px 'IBM Plex Mono',monospace; color:var(--ink-soft); }
-  .lp-lista svg{ width:22px; height:22px; flex:none; }
-  .lp-lista circle{ fill:none; stroke:var(--green); stroke-width:1.6; }
-  .lp-lista path{ fill:none; stroke:var(--green); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:16; stroke-dashoffset:0; }
-  .lp-lista.vv-pronta path{ stroke-dashoffset:16; }
-  .lp-lista.vv-pronta.on path{ stroke-dashoffset:0; transition:stroke-dashoffset .45s ease calc(.35s + var(--i)*.28s); }
-  .lp-painel{ background:var(--card); border:1px solid var(--border); border-radius:18px; padding:24px 22px; box-shadow:0 14px 34px rgba(38,44,37,.12); }
-  .lp-painel .vv-anel{ width:138px; height:138px; }
-  .lp-nota{ font-size:12.5px; color:var(--ink-soft); margin:14px 0 0; }
-  .lp-cheia{ position:relative; overflow:hidden; background:#2F3B2F; color:#F7F3EA; }
-  .lp-cheia-txt{ position:relative; z-index:1; max-width:1080px; margin:0 auto; padding:220px 22px 64px; }
-  .lp-cheia p{ font-size:17px; line-height:1.55; color:#E9E4D6; margin:0 0 24px; max-width:44ch; }
-  .lp-series{ display:grid; gap:9px; max-width:420px; }
-  .lp-serie{ display:flex; align-items:center; gap:12px; padding:13px 16px; border-radius:12px; background:rgba(247,243,234,.13); border:1px solid rgba(247,243,234,.22); font-size:15px; }
-  .lp-serie b{ font-weight:600; }
-  .lp-serie em{ margin-left:auto; font:500 13px 'IBM Plex Mono',monospace; color:#EBD3BB; }
-  .lp-mais{ display:grid; gap:34px; }
-  .lp-mais h3{ font-family:'Fraunces',serif; font-weight:600; font-size:25px; margin:16px 0 6px; color:var(--ink); }
-  .lp-acesso{ background:#2F3B2F; color:#F7F3EA; padding:72px 22px calc(56px + env(safe-area-inset-bottom)); }
-  .lp-acesso-in{ max-width:1080px; margin:0 auto; display:grid; gap:28px; justify-items:center; }
-  .lp-acesso h2{ text-align:center; }
-  .lp-acesso .auth-card{ color:var(--ink); max-width:420px; border:none; box-shadow:0 18px 50px rgba(0,0,0,.28); }
-  .lp-rodape{ text-align:center; font-size:13px; color:#CFCDBF; margin:0; }
+  /* ---------- Entrada do app: foto em cima, acesso embaixo ---------- */
+  #auth-screen{ display:block; padding:0; min-height:100vh; min-height:100svh; }
+  .lp-abre{ position:relative; height:40vh; height:40svh; min-height:250px; overflow:hidden; background:#2F3B2F; }
+  .lp-abre > img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation:lp-zoom 5s ease-out both; }
+  @keyframes lp-zoom{ from{ scale:1.1; } to{ scale:1; } }
+  .lp-abre::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(20,27,21,.9), rgba(20,27,21,.35) 60%, rgba(20,27,21,.2)); }
+  .lp-abre-txt{ position:absolute; z-index:1; left:18px; right:18px; bottom:50px; text-align:center; color:#F7F3EA; }
+  .lp-abre-txt h1{ font-size:clamp(46px,13vw,64px); line-height:1; letter-spacing:-.02em; margin:0 0 8px; color:#F7F3EA; }
+  .lp-abre-txt h1 i{ font-style:normal; color:#D29A68; }
+  .lp-abre-txt p{ font-family:'Fraunces',serif; font-style:italic; font-weight:500; font-size:18px; margin:0; color:#E9E4D6; }
+  .lp-acesso{ position:relative; z-index:2; margin-top:-28px; padding:0 18px calc(32px + env(safe-area-inset-bottom)); }
+  .lp-acesso .auth-card{ max-width:420px; margin:0 auto; border-radius:18px; }
+  .lp-rodape{ text-align:center; font-size:13px; color:var(--ink-soft); margin:22px 0 0; }
   .lp-rodape a{ color:inherit; }
-  @media (min-width:800px){
-    .lp-abre-txt{ left:max(40px,calc(50vw - 540px)); right:40px; bottom:104px; margin:0; }
-    .lp-topo{ padding-left:max(40px,calc(50vw - 540px)); padding-right:max(40px,calc(50vw - 540px)); }
-    .lp-faixa{ padding:130px 40px; }
-    .lp-pratos{ grid-template-columns:repeat(4,1fr); gap:16px; margin-top:44px; }
-    .lp-dupla{ grid-template-columns:1.1fr 1fr; gap:64px; }
-    .lp-mais{ grid-template-columns:1fr 1fr; }
-    .lp-cheia-txt{ padding:300px 40px 100px; }
-    .lp-acesso-in{ grid-template-columns:1fr 420px; align-items:center; justify-items:start; }
-    .lp-acesso h2{ text-align:left; }
-    .lp-rodape{ grid-column:1/-1; justify-self:center; }
-  }
-  /* quem já usa o app neste aparelho cai direto no acesso */
-  .lp-direto .lp-abre{ height:38vh; height:38svh; min-height:250px; }
-  .lp-direto .lp-abre-txt{ bottom:52px; }
-  .lp-direto .lp-abre-txt h1{ font-size:clamp(34px,9.5vw,54px); margin:0; }
-  .lp-direto .lp-abre-txt p, .lp-direto .lp-abre-btns, .lp-direto .lp-desce, .lp-direto .lp-topo .lp-btn, .lp-direto .lp-conteudo, .lp-direto .lp-acesso h2{ display:none; }
-  .lp-direto .lp-acesso{ position:relative; z-index:2; background:var(--paper); color:var(--ink); padding:0 18px 40px; margin-top:-30px; }
-  .lp-direto .lp-acesso-in{ grid-template-columns:1fr; justify-items:center; }
-  .lp-direto .lp-acesso .auth-card{ margin-top:-1px; box-shadow:var(--shadow); }
-  .lp-direto .lp-rodape{ color:var(--ink-soft); }
 
   @media (prefers-reduced-motion:reduce){
-    .vv-capa img, .lp-abre > img, .lp-abre-txt h1 span i, .lp-desce{ animation:none; }
-    .vv-anel .valor, .fr-bar-fill, .vv-card .vv-foto img, .lp-frase span, .lp-lista path{ transition:none !important; }
+    .vv-capa img, .lp-abre > img{ animation:none; }
+    .vv-anel .valor, .fr-bar-fill, .vv-card .vv-foto img{ transition:none !important; }
   }
-  .lp-acesso h2, .lp-faixa h2, .lp-cheia h2, .vv-anel-lado b{ text-wrap:balance; }
+  .vv-anel-lado b{ text-wrap:balance; }
   @media (max-width:480px){ .fr-header{ flex-wrap:nowrap; gap:10px; } .fr-title span.fr-eyebrow{ font-size:13px; white-space:nowrap; } .fr-header .fr-add-btn{ padding:11px 13px; font-size:13.5px; white-space:nowrap; } .fr-header .fr-title:only-child{ flex:1; } }
 </style>
 </head>
@@ -1098,90 +1023,15 @@
 
 <div id="auth-screen">
   <header class="lp-abre">
-    <img src="fotos/abertura.webp" alt="" data-vv-paralaxe>
-    <div class="lp-topo"><div class="lp-marca">Vivetti<i>.</i></div><button type="button" class="lp-btn claro" data-lp="login">Entrar</button></div>
+    <img src="fotos/abertura.webp" alt="">
     <div class="lp-abre-txt">
-      <h1><span><i>Bons hábitos,</i></span><span><i>num lugar só.</i></span></h1>
-      <p>Alimentação, treino e leitura no mesmo aplicativo, do planejamento da semana ao registro do dia.</p>
-      <div class="lp-abre-btns"><button type="button" class="lp-btn" data-lp="signup">Criar conta</button></div>
+      <h1 class="auth-title">Vivetti<i>.</i></h1>
+      <p>bons hábitos, num lugar só</p>
     </div>
-    <button type="button" class="lp-desce" data-lp="desce" aria-label="Ver mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
   </header>
 
-  <div class="lp-conteudo">
-    <section class="lp-faixa" id="lp-inicio">
-      <p class="lp-frase" data-lp-frase>Receita salva num canto, treino em outro, lista de compras no papel. O Vivetti junta tudo para a rotina caber no seu dia.</p>
-    </section>
-
-    <section class="lp-faixa" style="padding-top:0">
-      <h2 data-vv>Receitas com os números prontos</h2>
-      <p class="lp-txt" data-vv>Calorias, proteína, carboidrato e gordura de cada prato, com a quantidade ajustada às porções que você vai comer.</p>
-      <div class="lp-pratos">
-        <div class="vv-foto lp-prato" data-vv><img src="fotos/panqueca.webp" alt="" loading="lazy"><b>Café da manhã</b></div>
-        <div class="vv-foto lp-prato" data-vv><img src="fotos/salada.webp" alt="" loading="lazy"><b>Almoço</b></div>
-        <div class="vv-foto lp-prato" data-vv><img src="fotos/iogurte.webp" alt="" loading="lazy"><b>Lanche</b></div>
-        <div class="vv-foto lp-prato" data-vv><img src="fotos/peixe.webp" alt="" loading="lazy"><b>Jantar</b></div>
-      </div>
-    </section>
-
-    <section class="lp-faixa lp-dupla">
-      <div>
-        <div class="vv-foto lp-quadro" data-vv><img src="fotos/compras.webp" alt="" loading="lazy"></div>
-        <ul class="lp-lista" data-lp-lista data-vv>
-          <li style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.4l3 3 6-6.6"/></svg>Peito de frango<em>800 g</em></li>
-          <li style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.4l3 3 6-6.6"/></svg>Arroz integral<em>400 g</em></li>
-          <li style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.4l3 3 6-6.6"/></svg>Brócolis<em>2 un.</em></li>
-        </ul>
-      </div>
-      <div>
-        <h2 data-vv>A lista de compras sai sozinha</h2>
-        <p class="lp-txt" data-vv>Escolha as receitas da semana e quantas porções quer fazer. O Vivetti soma os ingredientes e monta a lista.</p>
-      </div>
-    </section>
-
-    <section class="lp-faixa lp-dupla" style="padding-top:20px">
-      <div>
-        <h2 data-vv>O seu dia num olhar</h2>
-        <p class="lp-txt" data-vv>Registre as refeições, a água e o peso, e veja quanto falta para a sua meta.</p>
-      </div>
-      <div data-vv>
-        <div class="lp-painel" data-lp-painel>
-          <div class="vv-anel-linha">
-            <div class="vv-anel"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trilho" cx="60" cy="60" r="52"/><circle class="valor" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="100" stroke-dashoffset="28"/></svg><div class="vv-anel-num"><b data-vv-num="1296">1296</b><span>de 1800 kcal</span></div></div>
-            <div class="vv-anel-lado"><b>Faltam 504 kcal</b><span>para a meta de hoje</span></div>
-          </div>
-          <div class="fr-bar-row"><div class="fr-bar-label"><span>Proteína</span><span>82 / 110g</span></div><div class="fr-bar-track"><div class="fr-bar-fill" style="width:75%;background:var(--green)"></div></div></div>
-          <div class="fr-bar-row"><div class="fr-bar-label"><span>Carboidrato</span><span>124 / 190g</span></div><div class="fr-bar-track"><div class="fr-bar-fill" style="width:65%;background:var(--mustard)"></div></div></div>
-          <div class="fr-bar-row"><div class="fr-bar-label"><span>Água</span><span>2000 / 2500ml</span></div><div class="fr-bar-track"><div class="fr-bar-fill" style="width:80%;background:var(--blue)"></div></div></div>
-          <p class="lp-nota">Exemplo de um dia no diário.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="lp-cheia">
-      <img src="fotos/forca.webp" alt="" loading="lazy" data-vv-paralaxe>
-      <div class="lp-cheia-txt">
-        <h2 data-vv>Treino série por série</h2>
-        <p data-vv>Monte o seu treino ou receba o do seu personal. A carga da última vez aparece na hora, com o descanso cronometrado.</p>
-        <div class="lp-series">
-          <div class="lp-serie" data-vv><b>Série 1</b> 12 repetições<em>40 kg</em></div>
-          <div class="lp-serie" data-vv><b>Série 2</b> 10 repetições<em>45 kg</em></div>
-          <div class="lp-serie" data-vv><b>Série 3</b> 8 repetições<em>50 kg</em></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="lp-faixa lp-mais">
-      <div data-vv><div class="vv-foto lp-quadro"><img src="fotos/leitura.webp" alt="" loading="lazy"></div><h3>Um tempo para ler</h3><p class="lp-txt">Cadastre os livros, cronometre a leitura e acompanhe a meta do mês.</p></div>
-      <div data-vv><div class="vv-foto lp-quadro"><img src="fotos/profissional.webp" alt="" loading="lazy"></div><h3>Seu profissional por perto</h3><p class="lp-txt">Nutricionistas e personais se vinculam a você por um código e acompanham o seu progresso.</p></div>
-    </section>
-  </div>
-
-  <section class="lp-acesso" id="lp-acesso"><div class="lp-acesso-in">
-  <h2 data-vv>Comece pelo dia de hoje</h2>
+  <main class="lp-acesso" id="lp-acesso">
   <div class="auth-card">
-    <h1 class="auth-title">Vivetti<span style="color:var(--mustard)">.</span></h1>
-    <p class="auth-sub auth-tagline">bons hábitos, num lugar só</p>
     <div class="fr-log-subtabs">
       <button type="button" class="fr-log-subtab active" id="auth-tab-login">Entrar</button>
       <button type="button" class="fr-log-subtab" id="auth-tab-signup">Criar conta</button>
@@ -1218,7 +1068,7 @@
     <button type="button" id="auth-forgot-link" style="background:none;border:none;color:var(--ink-soft);font-size:12.5px;text-decoration:underline;margin-top:12px;cursor:pointer;width:100%;">Esqueci minha senha</button>
   </div>
   <p class="lp-rodape"><a href="termos-de-uso.html">Termos de Uso</a> &nbsp;·&nbsp; <a href="politica-de-privacidade.html">Privacidade</a></p>
-  </div></section>
+  </main>
 </div>
 
 <div id="ficharo-root" style="display:none">
@@ -3181,7 +3031,6 @@
     restoreCardioFromStorage();
     authScreen.style.display = 'none';
     root.style.display = '';
-    try{ localStorage.setItem('saber_ja_entrou', '1'); }catch(e){}
     window.scrollTo(0, 0);
     renderUserBar();
     renderViewTabs();
@@ -10061,13 +9910,13 @@
 </script>
 
 <script>
-/* Visual dinâmico: entrada ao rolar, paralaxe das fotos e página de entrada.
+/* Visual dinâmico: entrada ao rolar e paralaxe das fotos.
    Só enfeita o que o app já desenhou; se falhar, a tela continua completa. */
 (function(){
   var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var podeAnimar = !calmo && 'IntersectionObserver' in window;
   var ALVOS = '.fr-card, .fr-summary, .fr-suggestion-box, .fr-weight-card, .fr-meal-group, .fr-weekly-goal-card, .fr-cal-card, .fr-shop-row, .fr-art-sec, .fr-book-row, .fr-read-shelf, .fr-read-timercard, .fr-read-stat, .fr-settings-navrow, .fr-faq-item';
-  var raiz = document.getElementById('ficharo-root'), entrada = document.getElementById('auth-screen');
+  var raiz = document.getElementById('ficharo-root');
   var vistos = {}, lote = 0, zeraLote = null;
 
   function conta(el){
@@ -10151,42 +10000,11 @@
       var k = Math.max(-1, Math.min(1, (r.top + r.height/2 - alt/2) / ((alt + r.height)/2)));
       im.style.transform = 'translateY(' + (-k*7).toFixed(2) + '%)';
     });
-    if(frase && palavras.length){
-      var f = frase.getBoundingClientRect();
-      if(f.height){
-        var ate = calmo ? palavras.length : Math.round((alt*.86 - f.top) / (alt*.5) * palavras.length);
-        palavras.forEach(function(p,i){ p.classList.toggle('on', i < ate); });
-      }
-    }
   }
   function pede(){ if(!pediu){ pediu = true; requestAnimationFrame(rola); } }
 
-  // Página de entrada
-  var frase = document.querySelector('[data-lp-frase]'), palavras = [];
-  if(frase && !calmo){
-    var ps = frase.textContent.trim().split(/\s+/);
-    frase.textContent = '';
-    ps.forEach(function(p,i){ var s = document.createElement('span'); s.textContent = p; frase.appendChild(s); if(i<ps.length-1) frase.appendChild(document.createTextNode(' ')); palavras.push(s); });
-  }
-  var instalado = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
-  var jaUsou = false; try{ jaUsou = localStorage.getItem('saber_ja_entrou') === '1'; }catch(e){}
-  if(instalado || jaUsou) entrada.classList.add('lp-direto');
-  if(podeAnimar){
-    entrada.querySelectorAll('[data-vv]').forEach(espera);
-    var lista = entrada.querySelector('[data-lp-lista]');
-    lista.classList.add('vv-pronta');
-    var olhoLista = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ olhoLista.disconnect(); lista.classList.add('on'); } }, { threshold:.6 });
-    olhoLista.observe(lista);
-  }
-  function desliza(el){ if(el) el.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block:'start' }); }
-  entrada.querySelectorAll('[data-lp]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var a = b.getAttribute('data-lp');
-      if(a === 'desce'){ desliza(document.getElementById('lp-inicio')); return; }
-      document.getElementById(a === 'signup' ? 'auth-tab-signup' : 'auth-tab-login').click();
-      desliza(document.getElementById('lp-acesso'));
-    });
-  });
+  // Vindo do site pelo botão "Criar conta", já abre o cadastro.
+  if(location.hash === '#criar-conta') document.getElementById('auth-tab-signup').click();
   window.addEventListener('scroll', pede, { passive:true });
   window.addEventListener('resize', pede);
   rola(); varre();
