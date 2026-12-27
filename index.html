@@ -971,11 +971,11 @@
   .vv-card .fr-card-tab{ top:auto; right:auto; left:12px; bottom:12px; border-radius:999px; padding:5px 11px; box-shadow:none; display:flex; align-items:center; }
   .vv-card .fr-card-tab .fr-ico{ color:#fff; width:13px; height:13px; margin:0 0 0 6px; }
   .vv-card-corpo{ padding:13px 16px 15px; }
+  .vv-card .vv-card-corpo > .fr-card-tab{ position:static; width:max-content; margin-bottom:10px; }
   .vv-card .fr-card-name{ margin:0 0 6px; font-size:19px; }
   .vv-card .fr-card-meta{ border-top:none; padding-top:0; margin-bottom:0; }
   .vv-card .fr-card-notes{ margin-top:4px; font-size:13px; }
-  .vv-det-foto{ height:200px; margin:0 0 6px; border-radius:12px; }
-  .vv-det-leg{ font-size:12px; color:var(--ink-soft); margin:0 0 12px; }
+  .vv-det-foto{ height:200px; margin:0 0 14px; border-radius:12px; }
   .fr-suggestion-card.vv-sug{ border-left:1px solid var(--border); padding:0; overflow:hidden; }
   .vv-sug .vv-foto{ height:104px; }
   .vv-sug-corpo{ padding:12px 14px; }
@@ -3259,25 +3259,19 @@
   }
 
   /* ---------- Fotos (pasta fotos/) ---------- */
-  // Se a receita tiver foto própria (image_url), usa a dela. Senão, escolhe uma
-  // foto ilustrativa pelo nome do prato e, em último caso, pela categoria.
+  // A foto tem que ser do prato que aparece no nome. Se a receita tiver foto
+  // própria (image_url), usa a dela; senão, só usa uma foto daqui quando ela
+  // mostra o mesmo prato. Sem foto certa, o cartão fica sem foto.
   const FOTOS_PRATO = [
-    [/panqueca|crepioca|tapioca|waffle|rabanada/, 'panqueca'],
-    [/sopa|caldo|creme de/, 'sopa'],
-    [/chocolate|cacau|brownie|brigadeiro/, 'chocolate'],
-    [/iogurte|overnight|mousse|pudim|chia/, 'iogurte'],
-    [/vitamina|smoothie|shake|suco/, 'vitamina'],
-    [/salada/, 'salada'],
-    [/salmao|peixe|tilapia|atum|bacalhau|sardinha/, 'peixe'],
-    [/macarrao|massa|espaguete|lasanha|talharim|penne/, 'massa'],
-    [/frango/, 'frango'],
-    [/carne|bife|patinho|file|alcatra|picadinho|strogonoff|estrogonofe/, 'carne'],
-    [/ovo|omelete/, 'ovos'],
-    [/arroz|risoto|galinhada/, 'arroz'],
-    [/graos|quinoa|lentilha|feijao|grao de bico/, 'graos'],
-    [/fruta|banana|maca|morango|mamao|abacaxi/, 'frutas']
+    [/^rabanada/, 'panqueca'],
+    [/^(sopa|creme|caldo) (cremos[ao] )?de abobora/, 'sopa'],
+    [/^iogurte (natural )?com (morango|frutas vermelhas)/, 'iogurte'],
+    [/^(vitamina|smoothie|shake) de morango/, 'vitamina'],
+    [/^salada .*no pote/, 'pote'],
+    [/^(file de )?salmao (grelhado|assado)/, 'peixe'],
+    [/^(peito de |file de )?frango grelhado/, 'frango'],
+    [/^(torrada|pao)( integral)? com (abacate e )?ovo/, 'ovos']
   ];
-  const FOTOS_CATEGORIA = { cafe:'panqueca', almoco:'bowl', jantar:'graos', lanche:'frutas', marmita:'pote', doces:'iogurte', todas:'bowl' };
   const FOTOS_TREINO = [
     [/cardio|corrida|caminhada|bicicleta|hiit/, 'cardio'],
     [/along|mobilidade|yoga|flexib/, 'alongar'],
@@ -3291,7 +3285,12 @@
     const achou = lista.find(x=> x[0].test(t));
     return 'fotos/' + (achou ? achou[1] : padrao) + '.webp';
   }
-  function fotoReceita(r){ return r.image_url || fotoPor(FOTOS_PRATO, r.name, FOTOS_CATEGORIA[r.category] || 'bowl'); }
+  function fotoReceita(r){
+    if(r.image_url) return r.image_url;
+    const nome = normalize(r.name);
+    const achou = FOTOS_PRATO.find(x=> x[0].test(nome));
+    return achou ? 'fotos/' + achou[1] + '.webp' : '';
+  }
   function fotoTreino(w){ return fotoPor(FOTOS_TREINO, w.name, 'academia'); }
   function fotoHtml(url, cls, dentro){ return `<div class="vv-foto ${cls||''}"><img src="${escAttr(url)}" alt="" loading="lazy" onerror="this.remove()">${dentro||''}</div>`; }
 
@@ -7725,10 +7724,13 @@
     if(r.calories) metaParts.push(`<b>${esc(r.calories)}</b> kcal`);
     if(r.portions) metaParts.push(`<b>${esc(r.portions)}</b> porç.`);
     if(r.protein) metaParts.push(`<b>${esc(r.protein)}g</b> ptn`);
+    const foto = fotoReceita(r);
+    const etiqueta = `<div class="fr-card-tab" style="background:${cat.color}">${esc(cat.label)}</div>`;
     return `
       <div class="fr-card vv-card" id="fr-card-${r.id}" tabindex="0" role="button" aria-label="Ver receita ${esc(r.name)}">
-        ${fotoHtml(fotoReceita(r), '', `<div class="fr-card-tab" style="background:${cat.color}">${esc(cat.label)}</div>`)}
+        ${foto ? fotoHtml(foto, '', etiqueta) : ''}
         <div class="vv-card-corpo">
+          ${foto ? '' : etiqueta}
           <div class="fr-card-name">${esc(r.name)}</div>
           ${metaParts.length ? `<div class="fr-card-meta">${metaParts.join(' &nbsp;·&nbsp; ')}</div>` : ''}
           ${r.notes ? `<div class="fr-card-notes">${esc(r.notes)}</div>` : ''}
@@ -7747,8 +7749,7 @@
     const canEdit = canEditActiveScope();
     const tableName = recipeScope==='shared' ? 'recipes' : 'personal_recipes';
     const overlay = buildOverlay(`
-      ${fotoHtml(fotoReceita(r), 'vv-det-foto')}
-      ${r.image_url ? '' : `<p class="vv-det-leg">Foto ilustrativa</p>`}
+      ${fotoReceita(r) ? fotoHtml(fotoReceita(r), 'vv-det-foto') : ''}
       <div class="fr-detail-tab" style="background:${cat.color}">${esc(cat.label)}</div>
       <h2 class="fr-detail-name">${esc(r.name)}</h2>
       ${recipeScope==='personal' && r.assigned_by_professional_id ? `<div class="fr-hint" style="color:var(--green-deep);font-weight:600;">Adicionada por seu profissional vinculado</div>` : ''}
@@ -8453,7 +8454,7 @@
         <div class="fr-suggestion-list">
           ${candidates.map(r=>`
             <div class="fr-suggestion-card vv-sug">
-              ${fotoHtml(fotoReceita(r))}
+              ${fotoReceita(r) ? fotoHtml(fotoReceita(r)) : ''}
               <div class="vv-sug-corpo">
               <div class="fr-suggestion-name">${esc(r.name)}</div>
               <div class="fr-suggestion-macros">${Math.round(n0(r.calories))} kcal · P:${Math.round(n0(r.protein))} C:${Math.round(n0(r.carbs))} G:${Math.round(n0(r.fat))}</div>
