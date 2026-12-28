@@ -975,6 +975,8 @@
   .vv-card .fr-card-name{ margin:0 0 6px; font-size:19px; }
   .vv-card .fr-card-meta{ border-top:none; padding-top:0; margin-bottom:0; }
   .vv-card .fr-card-notes{ margin-top:4px; font-size:13px; }
+  .vv-credito{ margin:-8px 0 12px; font-size:11px; color:var(--ink-soft); }
+  .vv-credito a{ color:inherit; }
   .vv-det-foto{ height:200px; margin:0 0 14px; border-radius:12px; }
   .fr-suggestion-card.vv-sug{ border-left:1px solid var(--border); padding:0; overflow:hidden; }
   .vv-sug .vv-foto{ height:104px; }
@@ -3108,19 +3110,149 @@
   }
 
   /* ---------- Fotos (pasta fotos/) ---------- */
-  // A foto tem que ser do prato que aparece no nome. Se a receita tiver foto
-  // própria (image_url), usa a dela; senão, só usa uma foto daqui quando ela
-  // mostra o mesmo prato. Sem foto certa, o cartão fica sem foto.
-  const FOTOS_PRATO = [
-    [/^rabanada/, 'panqueca'],
-    [/^(sopa|creme|caldo) (cremos[ao] )?de abobora/, 'sopa'],
-    [/^iogurte (natural )?com (morango|frutas vermelhas)/, 'iogurte'],
-    [/^(vitamina|smoothie|shake) de morango/, 'vitamina'],
-    [/^salada .*no pote/, 'pote'],
-    [/^(file de )?salmao (grelhado|assado)/, 'peixe'],
-    [/^(peito de |file de )?frango grelhado/, 'frango'],
-    [/^(torrada|pao)( integral)? com (abacate e )?ovo/, 'ovos']
-  ];
+  // A foto tem que ser do próprio prato, nunca ilustrativa. Se a receita tiver
+  // foto própria (image_url), usa a dela; senão, usa a foto conferida para o nome
+  // exato da receita. Quem não está na lista fica sem foto.
+  // nome normalizado: [arquivo em fotos/receitas/, autor, licença, arquivo no Wikimedia Commons]
+  // (os três últimos só quando a licença pede crédito)
+  const FOTOS_RECEITA = {
+    "acai na tigela com banana e aveia": ["acai-na-tigela-com-banana-e-aveia"],
+    "alcatra assada com batatas": ["alcatra-assada-com-batatas"],
+    "almondegas de carne ao molho com macarrao": ["almondegas-de-carne-ao-molho-com-macarrao"],
+    "almondegas de frango ao molho": ["almondegas-de-frango-ao-molho", "Juan Emilio Prades Bel", "licenses/by/4.0", "Meatballs_with_tomato_sauce_(Spain).jpg"],
+    "arroz a grega": ["arroz-a-grega", "Cataleirxs", "licenses/by-sa/4.0", "Arroz_à_grega.jpg"],
+    "arroz amarelo": ["arroz-amarelo"],
+    "arroz carreteiro": ["arroz-carreteiro", "Marcuskuhl", "licenses/by-sa/4.0", "Arroz_Carreteiro_1.jpg"],
+    "arroz com pequi": ["arroz-com-pequi", "André Koehne", "licenses/by/3.0", "Arroz_com_pequi.jpg"],
+    "arroz doce": ["arroz-doce", "Wikimedia Commons", "licenses/by-sa/3.0", "ArrozDoce.jpg"],
+    "aveia overnight com morango": ["aveia-overnight-com-morango"],
+    "baiao de dois": ["baiao-de-dois", "Zé Carlos Barretta", "licenses/by/2.0", "Baião_de_dois.jpg"],
+    "bananada (doce compacto de banana)": ["bananada-doce-compacto-de-banana", "Minerva97", "publicdomain/zero/1.0", "2024-04-02_Bananada,_01.jpg"],
+    "barra de cereal caseira": ["barra-de-cereal-caseira"],
+    "barrinha fit de aveia e mel": ["barrinha-fit-de-aveia-e-mel"],
+    "batata assada rustica": ["batata-assada-rustica"],
+    "bife a milanesa": ["bife-a-milanesa", "mteson Marcelo Teson Los Angeles, CA, USA", "licenses/by/2.0", "Milanesa.jpg"],
+    "bife a parmegiana": ["bife-a-parmegiana", "Márcia Cristina Machado", "licenses/by-sa/4.0", "Bife_a_parmegiana_com_arroz_e_batata_frita.jpg"],
+    "bobo de camarao simplificado": ["bobo-de-camarao-simplificado", "Victorgrigas", "licenses/by-sa/3.0", "Bobo_a_Dish_from_Brazil.JPG"],
+    "bolinho de chuva": ["bolinho-de-chuva", "Domenico Citrangulo", "licenses/by/2.0", "Bolinho_de_chuva.jpg"],
+    "bolo de banana com aveia": ["bolo-de-banana-com-aveia"],
+    "bolo de cenoura com cobertura de chocolate": ["bolo-de-cenoura-com-cobertura-de-chocolate", "Liliana Roxana", "licenses/by-sa/4.0", "Bolo_de_cenoura.jpg"],
+    "bolo de chocolate simples": ["bolo-de-chocolate-simples"],
+    "bolo de laranja": ["bolo-de-laranja"],
+    "bolo de milho": ["bolo-de-milho", "Alebasi24", "licenses/by-sa/4.0", "Bolo_de_milho_caseiro.jpg"],
+    "bolo gelado de morango": ["bolo-gelado-de-morango"],
+    "brownie de chocolate": ["brownie-de-chocolate"],
+    "brownie fit de banana e cacau": ["brownie-fit-de-banana-e-cacau"],
+    "caldo verde": ["caldo-verde", "Mateus Hidalgo", "licenses/by-sa/2.5/br", "Caldo_verde.jpg"],
+    "canja de galinha": ["canja-de-galinha", "Sebástian Freire from Rio de Janeiro, Brasil", "licenses/by-sa/2.0", "Canja_de_galinha.jpg"],
+    "canjica": ["canjica", "Melsj", "licenses/by-sa/4.0", "Canjica_com_amendoim.jpg"],
+    "cara cozido com sal": ["cara-cozido-com-sal", "Aman ADO", "licenses/by-sa/4.0", "Igname_boulli-_cooked_yam.jpg"],
+    "carne de panela com batata e cenoura": ["carne-de-panela-com-batata-e-cenoura"],
+    "cookies de aveia e chocolate": ["cookies-de-aveia-e-chocolate"],
+    "cookies fit de aveia e banana": ["cookies-fit-de-aveia-e-banana"],
+    "costelinha suina ao molho barbecue caseiro": ["costelinha-suina-ao-molho-barbecue-caseiro"],
+    "coxinha de frango tradicional": ["coxinha-de-frango-tradicional", "Márcia Cristina Machado", "licenses/by-sa/4.0", "Coxinha_de_frango.jpg"],
+    "curau de milho verde": ["curau-de-milho-verde", "Giselli Carvalho", "licenses/by/2.0", "Canjica1.jpg"],
+    "cuscuz paulista com ovo": ["cuscuz-paulista-com-ovo", "Everton137", "licenses/by/3.0", "Cuscuz_paulista.jpg"],
+    "escondidinho de camarao com mandioca": ["escondidinho-de-camarao-com-mandioca", "Ezalvarenga", "licenses/by-sa/3.0", "Escondidinho_de_camarão.jpg"],
+    "farofa de cebola caramelizada": ["farofa-de-cebola-caramelizada", "Melsj", "licenses/by-sa/4.0", "Farofa_de_cebola.jpg"],
+    "feijao preto temperado": ["feijao-preto-temperado", "Paul Goyette from Chicago, USA", "licenses/by-sa/2.0", "Black_beans.jpg"],
+    "feijao tropeiro": ["feijao-tropeiro", "Moe Alves", "licenses/by/2.0", "Feijão_tropeiro.jpg"],
+    "feijao tropeiro com carne (marmita)": ["feijao-tropeiro", "Moe Alves", "licenses/by/2.0", "Feijão_tropeiro.jpg"],
+    "feijao tropeiro com ovo": ["feijao-tropeiro-com-ovo", "Jdorbrazil", "licenses/by-sa/4.0", "Feijao_Tropeiro.jpg"],
+    "feijoada tradicional": ["feijoada-tradicional", "Jurema Oliveira", "licenses/by-sa/3.0", "Feijoada_01.jpg"],
+    "file de frango grelhado com molho de limao e ervas": ["file-de-frango-grelhado-com-abobrinha-refogada"],
+    "frango ao curry com arroz": ["frango-ao-curry-com-arroz"],
+    "frango assado com batatinha": ["frango-assado-com-batatinha", "Biso", "licenses/by/3.0", "Roasted_chicken_and_potatoes.JPG"],
+    "frango assado inteiro com limao e alho": ["frango-assado-inteiro-com-limao-e-alho"],
+    "frango frito a passarinho": ["frango-frito-a-passarinho", "Msadp06", "licenses/by-sa/3.0", "Frango.à.passarinho.2.jpg"],
+    "frango grelhado com salada de folhas": ["frango-grelhado-com-salada-de-folhas"],
+    "galinhada": ["galinhada", "Sérgio Savaman Savarese", "licenses/by/2.0", "Galinhada.jpg"],
+    "hamburguer caseiro de carne no pao": ["hamburguer-caseiro-de-carne-no-pao"],
+    "iogurte com granola": ["iogurte-com-granola"],
+    "iogurte natural com morango": ["iogurte-natural-com-morango"],
+    "lasanha a bolonhesa": ["lasanha-a-bolonhesa"],
+    "maca assada com canela": ["maca-assada-com-canela"],
+    "macarrao a bolonhesa": ["macarrao-a-bolonhesa"],
+    "macarrao com frango e brocolis ao alho e oleo": ["macarrao-com-frango-e-brocolis-ao-alho-e-oleo"],
+    "macarrao de forno com presunto e queijo": ["macarrao-de-forno-com-presunto-e-queijo"],
+    "maionese de batata de natal": ["maionese-de-batata-de-natal", "Gveret Tered", "licenses/by-sa/3.0", "Mayonnaise_salad.jpg"],
+    "mandioca frita": ["mandioca-frita", "Francesc Fort", "licenses/by-sa/4.0", "Yuca_frita.jpg"],
+    "mix de castanhas": ["mix-de-castanhas"],
+    "moqueca de camarao": ["moqueca-de-camarao", "Valugi", "licenses/by-sa/3.0", "Moqueca_de_camarão.jpeg"],
+    "mousse de morango": ["mousse-de-morango"],
+    "mousse fit de maracuja": ["mousse-fit-de-maracuja", "Melsj", "licenses/by-sa/4.0", "Mousse_de_maracujá.jpg"],
+    "musse de chocolate simples": ["musse-de-chocolate-simples"],
+    "nhoque de batata ao sugo": ["nhoque-de-batata-ao-sugo", "MaximusTG", "licenses/by-sa/3.0", "Gnocchidipatate.jpg"],
+    "nuggets caseiros de frango assados": ["nuggets-caseiros-de-frango-assados", "James Palinsad", "licenses/by-sa/2.0", "Chicken_Nuggets.jpg"],
+    "omelete completo com presunto e queijo": ["omelete-completo-com-presunto-e-queijo"],
+    "omelete de forno com legumes": ["omelete-de-forno-com-legumes"],
+    "omelete de legumes": ["omelete-de-legumes"],
+    "ovo cozido com sal e limao": ["ovo-cozido-com-sal-e-limao"],
+    "ovos mexidos com queijo minas e tomate": ["ovos-mexidos-com-queijo-minas-e-tomate"],
+    "palitos de cenoura com grao de bico amassado": ["palitos-de-cenoura-com-grao-de-bico-amassado"],
+    "panqueca de aveia com cacau": ["panqueca-de-aveia-com-cacau"],
+    "panqueca de aveia com maca": ["panqueca-de-aveia-com-maca"],
+    "panqueca de banana e aveia": ["panqueca-de-banana-e-aveia"],
+    "panqueca doce fit de banana": ["panqueca-de-banana-e-aveia"],
+    "pao de banana fit (banana bread)": ["pao-de-banana-fit-banana-bread"],
+    "pao de forma com requeijao light": ["pao-de-forma-com-requeijao-light"],
+    "pao de queijo caseiro assado": ["pao-de-queijo-caseiro-assado"],
+    "pao de queijo individual": ["pao-de-queijo-caseiro-assado"],
+    "pao frances com manteiga na chapa": ["pao-frances-com-manteiga-na-chapa", "Mark Hillary", "licenses/by/2.0", "Pão_na_chapa.jpg"],
+    "pao frances com ovo mexido": ["pao-frances-com-ovo-mexido"],
+    "pao integral com pasta de amendoim e banana": ["pao-integral-com-pasta-de-amendoim-e-banana"],
+    "pao sirio com grao de bico amassado": ["pao-sirio-com-grao-de-bico-amassado"],
+    "peixe assado com batata e tomate": ["peixe-assado-com-batata-e-tomate"],
+    "peixe grelhado com legumes no vapor": ["peixe-grelhado-com-legumes-no-vapor"],
+    "pernil assado": ["pernil-assado", "Ekem", "licenses/by-sa/4.0", "Pernil.1.jpg"],
+    "picadinho de carne com legumes": ["picadinho-de-carne-com-legumes"],
+    "prato feito de frango grelhado": ["prato-feito-de-frango-grelhado", "Tet", "publicdomain/zero/1.0", "Prato_com_arroz_e_feijão,_frango_grelhado,_batata_frita,_salada_e_ovo_frito_como_adicionais.jpg"],
+    "presunto e queijo no pao": ["presunto-e-queijo-no-pao", "jeffreyw", "licenses/by/2.0", "Ham_and_cheese_sandwich.jpg"],
+    "pudim": ["pudim"],
+    "pudim de leite condensado": ["pudim-de-leite-condensado"],
+    "pudim de pao": ["pudim-de-pao", "The_bread_pudding_I_made_for_my_father_on_his_birthday.jpg : Shawn Lea aus Jackson, MS, US derivative work: Amada44", "licenses/by/2.0", "Bread_pudding_on_white_background.jpg"],
+    "pure de batata cremoso": ["pure-de-batata-cremoso"],
+    "quindim": ["quindim", "Leonardo \"Leguas\" Carvalho", "licenses/by-sa/2.5", "Quindim.jpg"],
+    "rabanada de forno com pao integral": ["rabanada-de-forno-com-pao-integral"],
+    "salada com frango, ovo e queijo": ["salada-com-frango-ovo-e-queijo"],
+    "salada de folhas com ovo e queijo": ["salada-de-folhas-com-ovo-e-queijo"],
+    "salada de frutas natalina": ["salada-de-frutas-natalina"],
+    "salada de maionese com legumes": ["salada-de-maionese-com-legumes", "Gveret Tered", "licenses/by-sa/3.0", "Mayonnaise_salad.jpg"],
+    "salada de repolho com cenoura": ["salada-de-repolho-com-cenoura"],
+    "salmao grelhado com arroz integral e brocolis": ["salmao-grelhado-com-arroz-integral-e-brocolis"],
+    "salpicao de frango": ["salpicao-de-frango", "Luiz Fernando Reis from Rio de Janeiro, Brasil", "licenses/by/2.0", "Salpicão_de_frango.jpg"],
+    "sanduiche de frango com molho de iogurte": ["sanduiche-de-frango-com-molho-de-iogurte"],
+    "sanduiche natural de frango com ricota": ["sanduiche-natural-de-frango-com-ricota"],
+    "sardinha assada com limao e batatas": ["sardinha-assada-com-limao-e-batatas"],
+    "smoothie de morango com iogurte": ["smoothie-de-morango-com-iogurte"],
+    "sopa de abobora com gengibre": ["sopa-de-abobora-com-gengibre"],
+    "sopa de ervilha": ["sopa-de-ervilha", "Lablascovegmenu from London", "licenses/by/2.0", "Crema_de_guisantes_-_Vegan_green_pea_soup_(6691727219).jpg"],
+    "sopa de frango com legumes e macarrao": ["sopa-de-frango-com-legumes-e-macarrao", "Hoyabird8", "licenses/by-sa/3.0", "Chicken_Noodle_Soup.jpg"],
+    "sopa de lentilha": ["sopa-de-lentilha", "Dmitry Bagrov", "licenses/by-sa/4.0", "Lentil_soup_done.jpg"],
+    "suco de laranja com cenoura": ["suco-de-laranja-com-cenoura"],
+    "suco de laranja natural": ["suco-de-laranja-natural"],
+    "suco verde com abacaxi e couve": ["suco-verde-com-abacaxi-e-couve"],
+    "torrada com ovo mexido e queijo": ["torrada-com-ovo-mexido-e-queijo"],
+    "torrada integral com abacate": ["torrada-integral-com-abacate"],
+    "torrada integral com queijo": ["torrada-integral-com-queijo"],
+    "torresmo de barriga": ["torresmo-de-barriga", "Márcia Cristina Machado", "licenses/by-sa/4.0", "Torresmo_a_Pururuca.jpg"],
+    "torta de banana": ["torta-de-banana", "Ricardo Yasuda", "licenses/by/2.0", "Cuca_de_banana.jpg"],
+    "torta de limao": ["torta-de-limao"],
+    "torta de maca": ["torta-de-maca"],
+    "torta de morango": ["torta-de-morango"],
+    "trufa fit de amendoim e cacau": ["trufa-fit-de-amendoim-e-cacau"],
+    "vinagrete": ["vinagrete", "Melsj", "licenses/by-sa/4.0", "Vinagrete_brasileiro.jpg"],
+    "virado a paulista": ["virado-a-paulista", "edsonaoki", "licenses/by-sa/3.0", "Virado_a_paulista.jpg"],
+    "vitamina de abacate": ["vitamina-de-abacate"],
+    "vitamina de banana com aveia": ["vitamina-de-banana-com-aveia"],
+    "vitamina de banana com leite": ["vitamina-de-banana-com-leite"],
+    "vitamina de mamao": ["vitamina-de-mamao", "El Mono Español", "licenses/by-sa/4.0", "Batido_de_papaya.jpg"],
+    "vitamina de manga": ["vitamina-de-manga"],
+    "vitamina de melancia": ["vitamina-de-melancia"],
+    "vitamina de morango com aveia e canela": ["vitamina-de-morango-com-aveia-e-canela"],
+    "vitamina fit de morango com iogurte desnatado": ["vitamina-fit-de-morango-com-iogurte-desnatado"]
+  };
   const FOTOS_TREINO = [
     [/cardio|corrida|caminhada|bicicleta|hiit/, 'cardio'],
     [/along|mobilidade|yoga|flexib/, 'alongar'],
@@ -3136,9 +3268,16 @@
   }
   function fotoReceita(r){
     if(r.image_url) return r.image_url;
-    const nome = normalize(r.name);
-    const achou = FOTOS_PRATO.find(x=> x[0].test(nome));
-    return achou ? 'fotos/' + achou[1] + '.webp' : '';
+    const f = FOTOS_RECEITA[normalize(r.name).trim()];
+    return f ? 'fotos/receitas/' + f[0] + '.webp' : '';
+  }
+  // Autor e licença da foto, na tela da receita.
+  function creditoFotoHtml(r){
+    const f = !r.image_url && FOTOS_RECEITA[normalize(r.name).trim()];
+    if(!f || !f[1]) return '';
+    const p = f[2].split('/');
+    const licenca = p[0] === 'publicdomain' ? 'CC0' : 'CC ' + p[1].toUpperCase() + ' ' + p[2];
+    return `<p class="vv-credito">Foto: <a href="https://commons.wikimedia.org/wiki/File:${escAttr(encodeURIComponent(f[3]))}" target="_blank" rel="noopener">${esc(f[1])}</a>, <a href="https://creativecommons.org/${escAttr(f[2])}/" target="_blank" rel="noopener">${licenca}</a>, recortada</p>`;
   }
   function fotoTreino(w){ return fotoPor(FOTOS_TREINO, w.name, 'academia'); }
   function fotoHtml(url, cls, dentro){ return `<div class="vv-foto ${cls||''}"><img src="${escAttr(url)}" alt="" loading="lazy" onerror="this.remove()">${dentro||''}</div>`; }
@@ -7599,6 +7738,7 @@
     const tableName = recipeScope==='shared' ? 'recipes' : 'personal_recipes';
     const overlay = buildOverlay(`
       ${fotoReceita(r) ? fotoHtml(fotoReceita(r), 'vv-det-foto') : ''}
+      ${creditoFotoHtml(r)}
       <div class="fr-detail-tab" style="background:${cat.color}">${esc(cat.label)}</div>
       <h2 class="fr-detail-name">${esc(r.name)}</h2>
       ${recipeScope==='personal' && r.assigned_by_professional_id ? `<div class="fr-hint" style="color:var(--green-deep);font-weight:600;">Adicionada por seu profissional vinculado</div>` : ''}
