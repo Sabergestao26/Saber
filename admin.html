@@ -2,14 +2,17 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2F3B2F">
 <title>Vivetti — Painel de Gestão</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  /* mesmas cores do app (index.html) */
   :root{
-    --paper: #F3EFE6; --card: #FBF9F4; --surface: #FDFCF9; --ink: #262C25; --ink-soft: #5A6356;
-    --green-deep: #2F3B2F; --mustard: #A86B3C; --plum: #6E5A66; --blue: #5C7080; --rust: #84522C;
-    --border: rgba(38,44,37,0.14); --shadow: 0 3px 10px rgba(38,44,37,0.10); --radius: 10px;
+    --paper:#F3EFE6; --paper-deep:#E1E3D8; --card:#FDFBF6; --surface:#FDFCF9; --ink:#232B24; --ink-soft:#505B4C;
+    --green:#437049; --green-deep:#2D4B37; --green-deep-hover:#243D2D; --mustard:#BC7733; --plum:#7C5F72; --blue:#4D7892; --rust:#935625;
+    --border:rgba(67,112,73,0.28); --track:#D3DFC8; --tab-bg:#E3EBD8; --tab-ink:#2D4B37;
+    --shadow:0 3px 10px rgba(38,44,37,0.10); --radius:14px;
   }
   *{box-sizing:border-box;}
   body{ margin:0; background:var(--paper); color:var(--ink); font-family:'Inter',sans-serif; padding:24px 16px; }
@@ -17,7 +20,7 @@
   .fr-eyebrow{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); }
   .wrap{ max-width:960px; margin:0 auto; }
   .card{ background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px; margin-bottom:16px; }
-  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
   .stat-card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:16px; }
   .stat-label{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:6px; }
   .stat-val{ font-family:'Fraunces',serif; font-weight:700; font-size:28px; }
@@ -138,26 +141,97 @@ table.us-t{width:100%;border-collapse:collapse;font-size:13px;}
 .us-t tbody tr{cursor:pointer;} .us-t tbody tr:hover{background:var(--surface);}
 .us-nm{font-weight:600;}
 .us-pos{color:var(--green-deep);font-weight:600;} .us-neg{color:var(--rust);font-weight:600;}
+/* ---------- Visual do app: entrada, abas, capas e movimento ---------- */
+body{ padding:0; -webkit-font-smoothing:antialiased; }
+.wrap{ max-width:1116px; padding:20px 18px calc(40px + env(safe-area-inset-bottom)); }
+.stat-label,.fin-lbl,.ct-l,.us-t th{ font-family:'Inter',sans-serif; font-size:12.5px; font-weight:600; letter-spacing:0; text-transform:none; }
+h1,h4{ color:var(--green-deep); font-weight:600; }
+h4{ font-size:20px; }
+.hint{ font-size:13px; line-height:1.5; }
+input,select,.ct-modal textarea{ border-radius:10px; font-size:16px; }
+input:focus,select:focus,textarea:focus{ outline:2px solid var(--green); outline-offset:1px; }
+button{ border-radius:12px; min-height:40px; color:#F7F3EA; transition:background .15s, border-color .15s; }
+button:hover{ opacity:1; background:var(--green-deep-hover); }
+button.ghost,.fin-subbtn{ color:var(--ink); }
+button.ghost:hover,.fin-subbtn:hover{ background:var(--tab-bg); }
+/* recusar, excluir e sair: contorno, para o botão principal ser um só */
+button.danger{ background:transparent; color:var(--rust); border:1px solid rgba(147,86,37,.5); }
+button.danger:hover{ background:#F6E0D7; }
+button:focus-visible{ outline:2px solid var(--green-deep); outline-offset:2px; }
+.fr-pw-wrap{ margin-bottom:10px; } .fr-pw-wrap>input{ margin-bottom:0; }
+.fr-pw-toggle,.fr-pw-toggle:hover{ min-height:0; color:var(--ink); background:transparent; }
+.ct-x,.ct-x:hover{ background:transparent; color:var(--ink); }
+
+#login-screen{ max-width:none; margin:0; }
+.lg-foto{ position:relative; height:40vh; height:40svh; min-height:250px; overflow:hidden; background:#2F3B2F; }
+.lg-foto img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation:adm-chega 1.4s cubic-bezier(.2,.7,.2,1) both; }
+.lg-foto::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(20,27,21,.9), rgba(20,27,21,.35) 60%, rgba(20,27,21,.2)); }
+.lg-txt{ position:absolute; z-index:1; left:18px; right:18px; bottom:50px; text-align:center; color:#F7F3EA; }
+.lg-txt h1{ font-size:clamp(46px,13vw,64px); line-height:1; letter-spacing:-.02em; margin:0 0 8px; color:#F7F3EA; }
+.lg-txt h1 i,.adm-topo h1 i{ font-style:normal; color:#D29A68; }
+.lg-txt p{ font-family:'Fraunces',serif; font-style:italic; font-weight:500; font-size:18px; margin:0; color:#E9E4D6; }
+#login-card{ position:relative; z-index:2; max-width:420px; width:calc(100% - 36px); margin:-28px auto 32px; border-radius:18px; padding:26px 24px; }
+
+.adm-topo{ margin-bottom:10px; }
+.adm-topo p{ font-family:'Fraunces',serif; font-style:italic; font-weight:500; font-size:16px; color:var(--ink-soft); margin:0 0 2px; }
+.adm-topo h1{ font-size:30px; letter-spacing:-.01em; margin:0; }
+.tabs{ position:sticky; top:0; z-index:30; gap:4px; margin:0 -18px 16px; padding:calc(8px + env(safe-area-inset-top)) 18px 8px; background:var(--paper); scrollbar-width:none; }
+.tabs::-webkit-scrollbar{ display:none; }
+.tab-btn{ flex:none; min-height:40px; padding:8px 15px; border:0; border-radius:999px; }
+.tab-btn:hover{ opacity:1; background:var(--tab-bg); color:var(--ink); }
+.tab-btn.active,.tab-btn.active:hover{ background:var(--green-deep); color:#F3EFE6; }
+@media (min-width:1116px){ .tabs{ margin:0 calc(50% - 50vw) 18px; padding-left:calc(50vw - 540px); padding-right:calc(50vw - 540px); } }
+
+.adm-capa{ position:relative; height:132px; margin:0 0 16px; border-radius:16px; overflow:hidden; background:#2F3B2F; }
+.adm-capa img{ position:absolute; left:0; top:-12%; width:100%; height:124%; object-fit:cover; animation:adm-chega 1.4s cubic-bezier(.2,.7,.2,1) both; }
+.adm-capa::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(24,32,25,.86), rgba(24,32,25,.34) 58%, rgba(24,32,25,.08)); }
+.adm-capa div{ position:absolute; z-index:1; left:18px; right:18px; bottom:14px; color:#F7F3EA; }
+.adm-capa h2{ font-family:'Fraunces',serif; font-weight:600; font-size:26px; line-height:1.1; margin:0; }
+.adm-capa p{ font-size:14px; line-height:1.4; margin:4px 0 0; color:#E9E4D6; }
+@media (min-width:700px){ .adm-capa{ height:172px; } .adm-capa div{ left:28px; bottom:22px; } .adm-capa h2{ font-size:34px; } }
+@keyframes adm-chega{ from{ scale:1.1; opacity:0; } to{ scale:1; opacity:1; } }
+
+/* números: blocos claros, dois por linha no celular */
+.stat-card{ background:var(--tab-bg); border:0; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; }
+.stat-label{ color:var(--ink-soft); line-height:1.35; }
+.stat-val{ color:var(--green-deep); font-weight:600; line-height:1.15; margin-top:auto; font-variant-numeric:tabular-nums; }
+.stat-val.fin-outc,.stat-val.us-neg,.stat-val .fin-outc,.stat-val .us-neg{ color:var(--rust); }
+@media (max-width:560px){ .card{ padding:18px 16px; } .grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .stat-val{ font-size:26px; } #fin-summary{ grid-template-columns:minmax(0,1fr); } }
+
+/* sub-abas numa linha só */
+@media (max-width:560px){ .fin-sub{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:0 -18px 14px; padding:0 18px; } .fin-sub::-webkit-scrollbar{ display:none; } .fin-subbtn{ flex:none; } }
+.fin-subbtn.active,.fin-subbtn.active:hover{ color:#F3EFE6; background:var(--green-deep); }
+.fin-bar,.us-bar{ background:var(--track); }
+.toggle-track{ background:#A9B5A3; }
+
+/* foto da receita na lista */
+.ct-item .l.com-foto{ display:flex; align-items:center; gap:12px; }
+.ct-foto{ position:relative; flex:none; width:72px; height:54px; border-radius:10px; overflow:hidden; background:var(--paper-deep); display:flex; align-items:center; justify-content:center; font-size:11px; color:var(--ink-soft); }
+.ct-foto img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+
+.adm-espera{ opacity:0; transform:translateY(26px); }
+.adm-entra{ transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0ms); }
+@media (prefers-reduced-motion:reduce){ .lg-foto img,.adm-capa img{ animation:none; } }
 </style>
 </head>
 <body>
 
-<div id="login-screen" class="card">
-  <span class="fr-eyebrow">Vivetti</span>
-  <h1 style="margin-bottom:16px;">Painel de gestão</h1>
+<div id="login-screen">
+  <header class="lg-foto">
+    <img src="fotos/abertura.webp" alt="">
+    <div class="lg-txt"><h1>Vivetti<i>.</i></h1><p>painel de gestão</p></div>
+  </header>
+  <div id="login-card" class="card">
   <input type="email" id="login-email" placeholder="E-mail">
   <input type="password" id="login-pass" placeholder="Senha">
   <button id="login-btn">Entrar</button>
   <p class="hint" style="margin-top:10px;">Acesso restrito à equipe administrativa do Vivetti.</p>
   <div id="login-err" class="err"></div>
+  </div>
 </div>
 
 <div id="dashboard" class="wrap" style="display:none;">
-  <span class="fr-eyebrow">Vivetti · Uso interno</span>
-  <h1>Painel de gestão</h1>
-  <p class="hint" style="margin-bottom:20px;">Visão geral de uso, cadastros e conteúdo — separado do app que as pessoas usam.</p>
-
-  <div id="us-alert" class="us-alert" style="display:none;"></div>
+  <header class="adm-topo"><p>painel de gestão</p><h1>Vivetti<i>.</i></h1></header>
 
   <div class="tabs">
     <button class="tab-btn active" data-tab="resumo">Resumo</button>
@@ -170,6 +244,10 @@ table.us-t{width:100%;border-collapse:collapse;font-size:13px;}
     <button class="tab-btn" data-tab="codigos">Códigos</button>
     <button class="tab-btn" data-tab="config">Configurações</button>
   </div>
+
+  <div id="adm-capa"></div>
+
+  <div id="us-alert" class="us-alert" style="display:none;"></div>
 
   <div class="tab-panel" data-panel="resumo">
     <div class="card">
@@ -1201,7 +1279,7 @@ table.us-t{width:100%;border-collapse:collapse;font-size:13px;}
 
   /* ---------- Estatísticas ---------- */
   function statCard(label, val, note){
-    return `<div class="stat-card${val===null?' placeholder':''}"><div class="stat-label">${label}</div><div class="stat-val">${val===null?'—':val}</div>${note?`<div class="stat-note">${note}</div>`:''}</div>`;
+    return `<div class="stat-card${val===null?' placeholder':''}"><div class="stat-label">${label}</div><div class="stat-val"${Number.isInteger(val)?` data-num="${val}"`:''}>${val===null?'—':val}</div>${note?`<div class="stat-note">${note}</div>`:''}</div>`;
   }
   async function loadBillingStats(){
     const el = document.getElementById('stats-billing');
@@ -1225,15 +1303,33 @@ table.us-t{width:100%;border-collapse:collapse;font-size:13px;}
       statCard('Total de usuários', data.total_users) + statCard('Novos (7 dias)', data.signups_last_7_days) +
       statCard('Novos (30 dias)', data.signups_last_30_days) + statCard('Profissionais cadastrados', data.total_professionals) +
       statCard('Vínculos profissional-cliente', data.total_client_links) + statCard('Acesso gratuito (código promo)', data.free_access_users) +
-      statCard('Documentos de profissionais pendentes', data.pending_professional_docs) + statCard('Avaliações/reclamações pendentes', data.pending_professional_feedback);
+      statCard('Documentos de profissionais pendentes', data.pending_professional_docs) + statCard('Avaliações e reclamações pendentes', data.pending_professional_feedback);
     loadBillingStats();
     document.getElementById('stats-content').innerHTML =
-      statCard('Receitas no catálogo', data.total_recipes) + statCard('Treinos na biblioteca', data.total_library_workouts) + statCard('Treinos pessoais/atribuídos', data.total_personal_workouts);
+      statCard('Receitas no catálogo', data.total_recipes) + statCard('Treinos na biblioteca', data.total_library_workouts) + statCard('Treinos pessoais e atribuídos', data.total_personal_workouts);
     document.getElementById('stats-engagement').innerHTML =
       statCard('Conexões com Withings', data.withings_connections) + statCard('Notificações push ativas', data.push_subscriptions);
   }
 
   /* ---------- Abas do painel ---------- */
+  const CAPAS = {
+    resumo:        ['diario', 'Resumo', 'Pessoas, assinaturas e conteúdo em números.'],
+    clientes:      ['forca', 'Clientes', 'Avaliações de treino e problemas para revisar.'],
+    usuarios:      ['alongar', 'Usuários', 'Encontre qualquer cadastro do app.'],
+    profissionais: ['profissional', 'Profissionais', 'Documentos e avaliações para conferir.'],
+    conteudo:      ['bowl', 'Conteúdo', 'O que as pessoas veem no app.'],
+    financeiro:    ['compras', 'Financeiro', 'Entradas, contas a pagar e calculadoras.'],
+    custos:        ['graos', 'Custos', 'Quanto o app usa e quanto falta para o limite.'],
+    codigos:       ['frutas', 'Códigos', 'Acesso grátis e descontos na assinatura.'],
+    config:        ['leitura', 'Configurações', 'Avisos, senha e conta.']
+  };
+  function renderCapa(aba){
+    const c = CAPAS[aba];
+    document.getElementById('adm-capa').innerHTML = c ? `<div class="adm-capa"><img src="fotos/${c[0]}.webp" alt=""><div><h2>${c[1]}</h2><p>${c[2]}</p></div></div>` : '';
+    const bt = document.querySelector('.tab-btn.active'), fila = document.querySelector('.tabs');
+    fila.scrollLeft = bt.offsetLeft - (fila.clientWidth - bt.offsetWidth)/2;
+  }
+  renderCapa('resumo');
   const tabButtons = document.querySelectorAll('.tab-btn');
   const tabPanels = document.querySelectorAll('.tab-panel');
   tabButtons.forEach(btn=>{
@@ -1242,6 +1338,7 @@ table.us-t{width:100%;border-collapse:collapse;font-size:13px;}
       this.classList.add('active');
       const target = this.getAttribute('data-tab');
       tabPanels.forEach(p=>{ p.style.display = (p.getAttribute('data-panel')===target) ? '' : 'none'; });
+      renderCapa(target);
     });
   });
   // Bolinha com contagem em cada aba, pra saber de longe onde tem algo
@@ -1356,7 +1453,7 @@ table.us-t{width:100%;border-collapse:collapse;font-size:13px;}
       currentUser = session.user;
       const { data: me } = await sb.from('profiles').select('is_admin').eq('id', currentUser.id).maybeSingle();
       if(!me || !me.is_admin){
-        document.getElementById('login-screen').innerHTML = '<h2>Acesso restrito</h2><p style="margin:10px 0 16px;color:#555;">Esta área é só para administradores do Vivetti. Sua conta não tem essa permissão.</p><button id="denied-logout">Sair</button>';
+        document.getElementById('login-card').innerHTML = '<h2>Acesso restrito</h2><p style="margin:10px 0 16px;color:#555;">Esta área é só para administradores do Vivetti. Sua conta não tem essa permissão.</p><button id="denied-logout">Sair</button>';
         document.getElementById('login-screen').style.display = '';
         document.getElementById('dashboard').style.display = 'none';
         document.getElementById('denied-logout').addEventListener('click', async ()=>{ await sb.auth.signOut(); location.reload(); });
@@ -1462,6 +1559,12 @@ table.us-t{width:100%;border-collapse:collapse;font-size:13px;}
   }
 
   /* ----- Receitas compartilhadas ----- */
+  // Mesma foto que a receita tem no app: a própria (image_url) ou a de fotos/receitas/,
+  // que leva o nome da receita. Sem arquivo, fica o aviso "sem foto".
+  function ctFotoHtml(r){
+    const arq = (r.name||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    return `<div class="ct-foto">sem foto<img src="${escAttr(r.image_url || 'fotos/receitas/' + arq + '.webp')}" alt="" loading="lazy" onerror="this.remove()"></div>`;
+  }
   async function ctLoadRecipes(){
     const el = document.getElementById('ct-recipes');
     el.innerHTML = '<p class="hint">Carregando...</p>';
@@ -1473,7 +1576,7 @@ table.us-t{width:100%;border-collapse:collapse;font-size:13px;}
     const draw = ()=>{
       const q = (el.querySelector('#ct-rec-q').value || '').toLowerCase();
       const shown = list.filter(r=> (r.name||'').toLowerCase().includes(q));
-      el.querySelector('#ct-rec-list').innerHTML = shown.length ? shown.map(r=>`<div class="ct-item"><div class="l"><div class="t">${esc(r.name)}</div><div class="hint">${esc(CT_REC_CATS[r.category] || r.category || '')} · ${r.kind === 'tradicional' ? 'Tradicional' : 'Fitness'}</div></div><div class="r"><button type="button" class="ghost" data-edit="${escAttr(r.id)}">Editar</button></div></div>`).join('') : '<p class="hint">Nenhuma receita encontrada.</p>';
+      el.querySelector('#ct-rec-list').innerHTML = shown.length ? shown.map(r=>`<div class="ct-item"><div class="l com-foto">${ctFotoHtml(r)}<div><div class="t">${esc(r.name)}</div><div class="hint">${esc(CT_REC_CATS[r.category] || r.category || '')} · ${r.kind === 'tradicional' ? 'Tradicional' : 'Fitness'}</div></div></div><div class="r"><button type="button" class="ghost" data-edit="${escAttr(r.id)}">Editar</button></div></div>`).join('') : '<p class="hint">Nenhuma receita encontrada.</p>';
       el.querySelectorAll('[data-edit]').forEach(b=> b.addEventListener('click', ()=> ctRecipeForm(list.find(x=> x.id === b.getAttribute('data-edit')))));
     };
     el.querySelector('#ct-rec-q').addEventListener('input', draw);
@@ -2270,6 +2373,38 @@ table.us-t{width:100%;border-collapse:collapse;font-size:13px;}
     const multa = v*mu, juros = v*ju/30*d;
     $('c5-out').innerHTML = `<div class="big">Total ${BRL(v+multa+juros)}</div>` + kv('Valor original', BRL(v)) + kv('Multa', BRL(multa), 'fin-outc') + kv('Juros de '+d+' dia(s)', BRL(juros), 'fin-outc');
   });
+})();
+</script>
+<script>
+/* Entrada dos blocos ao rolar e contagem dos números. Só enfeita: se falhar,
+   ou com "reduzir movimento" ligado, a tela aparece completa. */
+(function(){
+  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var lote = 0, zera = null;
+  function conta(el){
+    var fim = Number(el.dataset.num), t0 = null;
+    el.removeAttribute('data-num');
+    if(!fim) return;
+    requestAnimationFrame(function passo(t){
+      if(t0===null) t0 = t;
+      var k = Math.min(1,(t-t0)/900);
+      el.textContent = Math.round(fim*(1-Math.pow(1-k,3)));
+      if(k<1 && el.isConnected) requestAnimationFrame(passo);
+    });
+  }
+  var olho = new IntersectionObserver(function(es){ es.forEach(function(e){
+    if(!e.isIntersecting) return;
+    var el = e.target; olho.unobserve(el);
+    if(el.dataset.num !== undefined){ conta(el); return; }
+    el.style.setProperty('--d', Math.min(lote++,5)*70 + 'ms');
+    clearTimeout(zera); zera = setTimeout(function(){ lote = 0; }, 120);
+    el.classList.add('adm-entra'); void el.offsetWidth; el.classList.remove('adm-espera');
+    setTimeout(function(){ el.classList.remove('adm-entra'); }, 1200);
+  }); }, { rootMargin:'0px 0px -5% 0px' });
+  document.querySelectorAll('.tab-panel .card').forEach(function(c){ c.classList.add('adm-espera'); olho.observe(c); });
+  function numeros(){ document.querySelectorAll('.stat-val[data-num]:not([data-visto])').forEach(function(n){ n.dataset.visto = '1'; olho.observe(n); }); }
+  new MutationObserver(numeros).observe(document.getElementById('dashboard'), { childList:true, subtree:true });
+  numeros();
 })();
 </script>
 </body>
