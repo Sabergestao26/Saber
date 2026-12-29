@@ -209,6 +209,26 @@ button:focus-visible{ outline:2px solid var(--green-deep); outline-offset:2px; }
 .ct-foto{ position:relative; flex:none; width:72px; height:54px; border-radius:10px; overflow:hidden; background:var(--paper-deep); display:flex; align-items:center; justify-content:center; font-size:11px; color:var(--ink-soft); }
 .ct-foto img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 
+/* ---------- Posts do Instagram ---------- */
+.po-dia{ font-family:'Fraunces',serif; font-weight:600; font-size:19px; color:var(--green-deep); margin:22px 0 10px; }
+.po-card{ scroll-margin-top:70px; }
+.po-topo{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; font-size:14px; color:var(--ink-soft); }
+.po-topo b{ color:var(--ink); font-variant-numeric:tabular-nums; }
+.po-topo .fin-tag{ margin-left:auto; }
+.po-tit{ font-weight:600; font-size:17px; line-height:1.35; margin:6px 0 12px; }
+.po-artes{ display:flex; gap:8px; overflow-x:auto; margin:0 0 12px; padding-bottom:4px; }
+.po-artes a{ flex:none; border-radius:10px; overflow:hidden; border:1px solid var(--border); line-height:0; }
+.po-artes img{ height:200px; width:auto; display:block; background:var(--paper-deep); }
+.po-txt{ white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; line-height:1.55; margin:0 0 8px; max-width:68ch; }
+.po-tags{ font-size:14px; line-height:1.5; color:var(--green-deep); overflow-wrap:anywhere; margin:0 0 12px; }
+.po-nota{ background:#fbf3df; color:#5b4410; border-radius:10px; padding:10px 12px; font-size:14px; line-height:1.45; margin:0 0 12px; }
+.po-card details{ margin:0 0 14px; font-size:14px; line-height:1.55; max-width:68ch; } .po-card summary{ cursor:pointer; font-weight:600; min-height:32px; }
+.po-acoes{ display:flex; flex-wrap:wrap; gap:8px; } .po-acoes+.po-acoes{ margin-top:8px; }
+.po-acoes button{ width:auto; flex:1 1 140px; }
+.po-acoes button[aria-pressed="true"]{ background:var(--green-deep); color:#F3EFE6; border:1px solid var(--green-deep); }
+.po-acoes button.danger[aria-pressed="true"]{ background:var(--rust); color:#fff; border-color:var(--rust); }
+@media (min-width:700px){ .po-acoes button{ flex:0 1 auto; } }
+
 .adm-espera{ opacity:0; transform:translateY(26px); }
 .adm-entra{ transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0ms); }
 @media (prefers-reduced-motion:reduce){ .lg-foto img,.adm-capa img{ animation:none; } }
@@ -239,6 +259,7 @@ button:focus-visible{ outline:2px solid var(--green-deep); outline-offset:2px; }
     <button class="tab-btn" data-tab="usuarios">Usuários</button>
     <button class="tab-btn" data-tab="profissionais">Profissionais<span class="tab-badge" id="badge-profissionais" style="display:none;"></span></button>
     <button class="tab-btn" data-tab="conteudo">Conteúdo<span class="tab-badge" id="badge-conteudo" style="display:none;"></span></button>
+    <button class="tab-btn" data-tab="posts">Posts<span class="tab-badge" id="badge-posts" style="display:none;"></span></button>
     <button class="tab-btn" data-tab="financeiro">Financeiro</button>
     <button class="tab-btn" data-tab="custos">Custos<span class="tab-badge" id="badge-custos" style="display:none;"></span></button>
     <button class="tab-btn" data-tab="codigos">Códigos</button>
@@ -473,6 +494,12 @@ button:focus-visible{ outline:2px solid var(--green-deep); outline-offset:2px; }
       <h4>Códigos criados</h4>
       <div id="pc-list"><p class="hint">Carregando...</p></div>
     </div>
+  </div>
+
+  <div class="tab-panel" data-panel="posts" style="display:none;">
+    <div class="card" id="po-avisos"></div>
+    <div class="fin-sub" id="po-filtros"></div>
+    <div id="po-lista"><p class="hint">Carregando...</p></div>
   </div>
 
   <div class="tab-panel" data-panel="config" style="display:none;">
@@ -1318,6 +1345,7 @@ button:focus-visible{ outline:2px solid var(--green-deep); outline-offset:2px; }
     usuarios:      ['alongar', 'Usuários', 'Encontre qualquer cadastro do app.'],
     profissionais: ['profissional', 'Profissionais', 'Documentos e avaliações para conferir.'],
     conteudo:      ['bowl', 'Conteúdo', 'O que as pessoas veem no app.'],
+    posts:         ['abertura', 'Posts', 'O que vai para o Instagram, com data, legenda e arte.'],
     financeiro:    ['compras', 'Financeiro', 'Entradas, contas a pagar e calculadoras.'],
     custos:        ['graos', 'Custos', 'Quanto o app usa e quanto falta para o limite.'],
     codigos:       ['frutas', 'Códigos', 'Acesso grátis e descontos na assinatura.'],
@@ -1467,6 +1495,7 @@ button:focus-visible{ outline:2px solid var(--green-deep); outline-offset:2px; }
       renderAssessmentsArea();
       renderSuggestionsArea();
       renderProblemsArea();
+      poInicia();
       if(typeof usLoad === 'function') usLoad();
     }
   }
@@ -1483,6 +1512,146 @@ button:focus-visible{ outline:2px solid var(--green-deep); outline-offset:2px; }
     await sb.auth.signOut();
     location.reload();
   });
+  /* ---------- Posts do Instagram ---------- */
+  const PO_FMT = { feed:'Feed', reels:'Reels', story:'Story' };
+  const PO_ST = { pending:['A aprovar','soon'], approved:['Aprovado','ok'], rejected:['Não aprovado','late'], published:['Publicado',''] };
+  const PO_FILTROS = [['pending','A aprovar'],['approved','Aprovados'],['rejected','Não aprovados'],['published','Publicados'],['todos','Todos']];
+  const PO_TZ = 'America/Sao_Paulo';
+  let poPosts = [], poFiltro = 'pending', poArquivos = {};
+  const poAba = document.querySelector('.tab-btn[data-tab="posts"]');
+  const poHora = p => new Date(p.post_at).toLocaleTimeString('pt-BR', { timeZone:PO_TZ, hour:'2-digit', minute:'2-digit' });
+  const poDia = p => { const t = new Date(p.post_at).toLocaleDateString('pt-BR', { timeZone:PO_TZ, weekday:'long', day:'numeric', month:'long' }); return t[0].toUpperCase() + t.slice(1); };
+  const poTexto = p => [p.caption, p.hashtags].filter(Boolean).join('\n\n');
+
+  async function poInicia(){
+    poAvisos();
+    await poCarrega();
+    poVaiParaLink();
+  }
+  function poVaiParaLink(){
+    const m = location.hash.match(/^#post=([\w-]+)$/);
+    if(!m) return;
+    poFiltro = 'todos'; poAba.click(); poDesenha();
+    const c = document.getElementById('po-' + m[1]);
+    if(c){ c.scrollIntoView({ block:'start' }); setTimeout(()=> c.scrollIntoView({ block:'start' }), 900); }
+  }
+  window.addEventListener('hashchange', ()=>{ if(currentUser) poVaiParaLink(); });
+  poAba.addEventListener('click', poAvisos);
+
+  async function poAvisos(){
+    const el = document.getElementById('po-avisos');
+    const on = await getPushSubscriptionStatus();
+    el.innerHTML = on
+      ? '<h4>Avisos ligados neste aparelho</h4><p class="hint" style="margin:0;">Você recebe dois avisos por post: um 1 hora antes e outro 30 minutos antes. Posts não aprovados ou já publicados não avisam.</p>'
+      : '<h4>Ative os avisos neste aparelho</h4><p class="hint" style="margin:0 0 12px;">São dois avisos por post: um 1 hora antes e outro 30 minutos antes. No iPhone, abra pelo ícone da Vivetti na tela de início.</p><button type="button" id="po-ativa" style="max-width:220px;">Ativar avisos</button>';
+    const b = el.querySelector('#po-ativa');
+    if(b) b.addEventListener('click', async ()=>{ b.disabled = true; const ok = await subscribeToPush(); if(ok) notifToggle.checked = true; poAvisos(); });
+  }
+
+  async function poCarrega(){
+    const { data, error } = await sb.from('social_posts').select('*').order('post_at');
+    if(error){ console.error(error); document.getElementById('po-lista').innerHTML = '<div class="card"><p class="err" style="margin:0;">Não foi possível carregar os posts. Recarregue a página.</p></div>'; return; }
+    poPosts = data; poDesenha();
+  }
+
+  function poDesenha(){
+    const n = st => poPosts.filter(p=> p.status === st).length;
+    setTabBadge('posts', n('pending'));
+    document.getElementById('po-filtros').innerHTML = PO_FILTROS.map(([k,l])=> `<button type="button" class="fin-subbtn${k===poFiltro?' active':''}" data-po-f="${k}">${l} (${k==='todos' ? poPosts.length : n(k)})</button>`).join('');
+    document.querySelectorAll('[data-po-f]').forEach(b=> b.addEventListener('click', ()=>{ poFiltro = b.dataset.poF; poDesenha(); }));
+    const lista = poPosts.filter(p=> poFiltro === 'todos' || p.status === poFiltro);
+    const el = document.getElementById('po-lista');
+    if(!lista.length){ el.innerHTML = '<div class="card"><p class="hint" style="margin:0;">Nenhum post aqui.</p></div>'; return; }
+    let dia = '';
+    el.innerHTML = lista.map(p=>{
+      const d = poDia(p), cab = d !== dia ? `<h3 class="po-dia">${esc(d)}</h3>` : ''; dia = d;
+      return cab + poCartao(p);
+    }).join('');
+    el.querySelectorAll('[data-po]').forEach(b=> b.addEventListener('click', ()=> poAcao(b, poPosts.find(p=> p.id === b.closest('.po-card').dataset.id))));
+  }
+
+  function poCartao(p){
+    const [st, cor] = PO_ST[p.status], n = p.images.length;
+    const passou = p.status !== 'published' && new Date(p.post_at) < new Date();
+    const bt = (acao, txt, cls, press) => `<button type="button" class="${cls||'ghost'}" data-po="${acao}"${press===undefined?'':` aria-pressed="${press}"`}>${txt}</button>`;
+    return `<article class="card po-card" id="po-${escAttr(p.id)}" data-id="${escAttr(p.id)}">
+      <div class="po-topo"><b>${poHora(p)}</b><span>${PO_FMT[p.format]}${n > 1 ? `, ${n} imagens` : ''}</span>${passou ? '<span class="us-neg">Horário já passou</span>' : ''}<span class="fin-tag ${cor}">${st}</span></div>
+      <div class="po-tit">${esc(p.title)}</div>
+      ${p.note ? `<p class="po-nota">${esc(p.note)}</p>` : ''}
+      ${p.status === 'rejected' && p.reject_reason ? `<p class="po-nota">O que mudar: ${esc(p.reject_reason)}</p>` : ''}
+      ${n ? `<div class="po-artes">${p.images.map((f,i)=> `<a href="fotos/posts/${escAttr(f)}" target="_blank" rel="noopener"><img src="fotos/posts/${escAttr(f)}" alt="Imagem ${i+1} de ${n}" loading="lazy" width="${p.format==='story'?113:160}" height="200"></a>`).join('')}</div>` : '<p class="hint" style="margin:0 0 12px;">Vídeo seu, para gravar. Não tem arte para baixar.</p>'}
+      ${p.caption ? `<p class="po-txt">${esc(p.caption)}</p>` : ''}
+      ${p.hashtags ? `<p class="po-tags">${esc(p.hashtags)}</p>` : ''}
+      ${p.script ? `<details${p.format==='story'?' open':''}><summary>${p.format==='reels' ? 'Roteiro do vídeo' : p.format==='story' ? 'Como publicar' : 'O que tem em cada imagem'}</summary>${esc(p.script)}</details>` : ''}
+      <div class="po-acoes">${bt('approved','Aprovado','ghost',p.status==='approved')}${bt('rejected','Não aprovado','danger',p.status==='rejected')}</div>
+      <div class="po-acoes">${n ? bt('baixar', n > 1 ? `Baixar ${n} imagens` : 'Baixar imagem') : ''}${poTexto(p) ? bt('copiar','Copiar texto') : ''}${bt('editar','Editar')}${bt('published', p.status==='published' ? 'Desfazer publicado' : 'Já publiquei')}</div>
+    </article>`;
+  }
+
+  async function poSalva(p, campos){
+    const { data, error } = await sb.from('social_posts').update(campos).eq('id', p.id).select().single();
+    if(error){ ctErr(error); return false; }
+    Object.assign(p, data);
+    poPosts.sort((a,b)=> new Date(a.post_at) - new Date(b.post_at));
+    poDesenha();
+    return true;
+  }
+  function poRotulo(b, txt){
+    const antes = b.dataset.txt || (b.dataset.txt = b.textContent);
+    b.textContent = txt; clearTimeout(b._t); b._t = setTimeout(()=>{ b.textContent = antes; }, 2500);
+  }
+
+  async function poAcao(b, p){
+    const acao = b.dataset.po, agora = new Date().toISOString();
+    if(acao === 'copiar'){ poRotulo(b, await copyToClipboard(poTexto(p)) ? 'Texto copiado' : 'Não foi possível copiar'); return; }
+    if(acao === 'baixar') return poBaixa(b, p);
+    if(acao === 'editar') return poEdita(p);
+    if(acao === 'approved') return poSalva(p, p.status === 'approved' ? { status:'pending', reviewed_at:null } : { status:'approved', reject_reason:'', reviewed_at:agora });
+    if(acao === 'published') return poSalva(p, p.status === 'published' ? { status:'approved', published_at:null } : { status:'published', published_at:agora });
+    if(p.status === 'rejected') return poSalva(p, { status:'pending', reject_reason:'', reviewed_at:null });
+    const o = ctModal(`<h4>Não aprovar este post</h4><label class="ct-l" for="po-motivo">O que precisa mudar? (opcional)</label><textarea id="po-motivo" rows="4"></textarea><div class="ct-actions"><button type="button" class="ghost" id="ct-no">Cancelar</button><button type="button" class="danger" id="ct-ok">Não aprovar</button></div>`);
+    o.querySelector('#ct-no').addEventListener('click', ctClose);
+    o.querySelector('#ct-ok').addEventListener('click', async ()=>{ if(await poSalva(p, { status:'rejected', reject_reason:o.querySelector('#po-motivo').value.trim(), reviewed_at:agora })) ctClose(); });
+  }
+
+  // No celular abre a folha de compartilhar, que salva todas as imagens na galeria de uma vez.
+  async function poBaixa(b, p){
+    b.disabled = true;
+    try{
+      const arqs = poArquivos[p.id] || (poArquivos[p.id] = await Promise.all(p.images.map(async f=>{
+        const r = await fetch('fotos/posts/' + f); if(!r.ok) throw new Error('imagem ' + r.status);
+        return new File([await r.blob()], 'vivetti-' + f, { type:'image/jpeg' });
+      })));
+      if(matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files:arqs })){
+        try{ await navigator.share({ files:arqs }); }
+        catch(e){ if(e.name === 'NotAllowedError') poRotulo(b, 'Toque de novo para salvar'); else if(e.name !== 'AbortError') throw e; }
+        return;
+      }
+      for(const a of arqs){
+        const l = document.createElement('a'); l.href = URL.createObjectURL(a); l.download = a.name;
+        document.body.appendChild(l); l.click(); l.remove(); setTimeout(()=> URL.revokeObjectURL(l.href), 60000);
+        await new Promise(r=> setTimeout(r, 250));
+      }
+      poRotulo(b, arqs.length > 1 ? 'Imagens baixadas' : 'Imagem baixada');
+    }catch(e){ delete poArquivos[p.id]; console.error(e); poRotulo(b, 'Não foi possível baixar'); }
+    finally{ b.disabled = false; }
+  }
+
+  function poEdita(p){
+    // Brasília não tem horário de verão: o fuso é sempre -03:00.
+    const local = new Date(new Date(p.post_at).getTime() - 3*3600e3).toISOString().slice(0,16);
+    const o = ctModal(`<h4>Editar post</h4>
+      <label class="ct-l" for="po-quando">Data e hora (Brasília)</label><input type="datetime-local" id="po-quando" value="${local}">
+      <label class="ct-l" for="po-leg">Legenda</label><textarea id="po-leg" rows="9">${esc(p.caption)}</textarea>
+      <label class="ct-l" for="po-has">Hashtags</label><textarea id="po-has" rows="2">${esc(p.hashtags)}</textarea>
+      <div class="ct-actions"><button type="button" class="ghost" id="ct-no">Cancelar</button><button type="button" id="ct-ok">Salvar</button></div>`);
+    o.querySelector('#ct-no').addEventListener('click', ctClose);
+    o.querySelector('#ct-ok').addEventListener('click', async ()=>{
+      const q = o.querySelector('#po-quando').value; if(!q){ o.querySelector('#po-quando').focus(); return; }
+      if(await poSalva(p, { post_at:q + ':00-03:00', caption:o.querySelector('#po-leg').value.trim(), hashtags:o.querySelector('#po-has').value.trim() })) ctClose();
+    });
+  }
+
   checkSession();
 
   /* ---------- Conteúdo: artigos, receitas e treinos da biblioteca (só admin) ---------- */
